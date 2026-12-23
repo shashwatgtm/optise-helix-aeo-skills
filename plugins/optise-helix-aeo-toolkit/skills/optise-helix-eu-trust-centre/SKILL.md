@@ -13,6 +13,8 @@ description: >
   European buyers need to see before they buy". Method: Optise answer order
   (Q1, Q2, Q3, Q8, Q4, Q5, Q6, Q7) for European procurement reviews. By Optise
   and Helix GTM Consulting.
+  Not for privacy policies, terms of service, security whitepapers or a single
+  answer block (optise-helix-bluf-writer).
 license: Proprietary
 metadata:
   authors: "Optise; Helix GTM Consulting"

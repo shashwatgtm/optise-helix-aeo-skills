@@ -12,6 +12,10 @@ description: >
   readiness", or pastes a URL with an AI search question. Method: the Optise
   FITq framework (Findability, Intent match, Trust, Quoteability), also asked
   for as a FITq audit. By Optise and Helix GTM Consulting.
+  Not for keyword research, shipping the page fix, prompt research
+  (optise-helix-prompt-pack-builder), Trust Centre copy
+  (optise-helix-eu-trust-centre) or answer block text
+  (optise-helix-bluf-writer).
 license: Proprietary
 metadata:
   authors: "Optise; Helix GTM Consulting"

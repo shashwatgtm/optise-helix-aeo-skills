@@ -11,6 +11,7 @@ description: >
   short answer AI engines can lift", "fix the intro the audit flagged" or
   "write a BLUF". Method: 6 Optise Bottom Line Up Front (BLUF) patterns
   matched to the buyer's prompt type. By Optise and Helix GTM Consulting.
+  Not for full page copy, product descriptions or social posts.
 license: Proprietary
 metadata:
   authors: "Optise; Helix GTM Consulting"

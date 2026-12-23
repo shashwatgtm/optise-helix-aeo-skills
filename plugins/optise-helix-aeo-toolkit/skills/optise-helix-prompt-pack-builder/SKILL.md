@@ -13,6 +13,9 @@ description: >
   do buyers ask AI about us", "prompt research for AI search" or "build an AEO
   prompt pack". Method: the Optise six prompt categories. By Optise and Helix
   GTM Consulting.
+  Not for keyword research, social post ideas, copy for one page
+  (optise-helix-bluf-writer) or checks of how a page ranks
+  (optise-helix-fitq-audit or optise-helix-aeo-tracker).
 license: Proprietary
 metadata:
   authors: "Optise; Helix GTM Consulting"

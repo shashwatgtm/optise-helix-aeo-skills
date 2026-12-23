@@ -12,6 +12,8 @@ description: >
   prompts cite us" or "analyse our tracker data". Method: the Optise 3 KPI
   rubric (Citation Rate, Prominence, Competitor Delta). By Optise and Helix
   GTM Consulting.
+  Not for prompt packs (optise-helix-prompt-pack-builder), page audits
+  (optise-helix-fitq-audit) or tracking past citation data.
 license: Proprietary
 metadata:
   authors: "Optise; Helix GTM Consulting"
