@@ -316,10 +316,11 @@ If the user already has a prompt pack and is refreshing → recommend `optise-he
     {"prompt": "Snowflake vs [you]", "category": "shortlist", "score": 5, "target_page": "/compare/snowflake", "market": "DACH", "status": "TO_BUILD"},
     {"prompt": "is [you] GDPR compliant in Germany", "category": "eu_privacy", "score": 5, "target_page": "/trust", "market": "DACH", "status": "TO_BUILD"}
   ],
-  "top_10_build_order": ["/trust", "/compare/snowflake", ...],
+  "top_10_build_order": ["/trust", "/compare/snowflake"],
   "calibration": {"5/5": 7, "4/5": 9, "3/5": 6, "2/5": 2, "1/5": 1}
 }
 ```
+This example is shortened.
 
 ### Example 3 — Edge case (rushed user, 10 mins to a call)
 

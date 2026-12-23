@@ -369,10 +369,10 @@ Use Section 5 format.
 >         "text": "[User to add: direct answer with exact region before publishing this schema]"
 >       }
 >     }
->     // ... 6 more Q&A pairs for Q3-Q7
 >   ]
 > }
 > ```
+> This example is shortened.
 >
 > ## ⚠️ Before publishing
 >
@@ -449,7 +449,6 @@ The inputs below are copied from the company's own public pages (https://trustce
   "sections": [
     {"question": "Is Pipedrive GDPR compliant?", "answer": "..."},
     {"question": "Is customer data stored in the EU?", "answer": "[User to add: direct answer with exact region]"}
-    // ... all 8 sections
   ],
   "json_ld_schema": {
     "@context": "https://schema.org",
@@ -466,6 +465,7 @@ The inputs below are copied from the company's own public pages (https://trustce
   "generated_at": "2026-04-12T12:55:00Z"
 }
 ```
+This example is shortened.
 
 ---
 
