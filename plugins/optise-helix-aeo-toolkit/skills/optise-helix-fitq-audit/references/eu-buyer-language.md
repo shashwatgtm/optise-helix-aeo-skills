@@ -15,9 +15,9 @@
 
 ## Why English-only at v1
 
-European B2B buyers — especially in DACH, Nordics, Benelux — search predominantly in English when researching tools. Local-language search dominates only in France, Spain, Italy, and Portugal. Building English-only at v1 covers the high-volume use cases without the maintenance cost of validating multilingual prompt quality. Multilingual ships in v2 if there is real demand.
+European B2B buyers (especially in DACH, Nordics, Benelux) search predominantly in English when researching tools. Local-language search dominates only in France, Spain, Italy, and Portugal. Building English-only at v1 covers the high-volume use cases without the maintenance cost of validating multilingual prompt quality. Multilingual ships in v2 if there is real demand.
 
-What this means for the prompt-pack-builder: every prompt is generated in English, even when the target market is DACH. The prompt format uses English regulatory terms (GDPR, not DSGVO) — but always includes the local regulatory acronym buyers actually use as a parenthetical anchor where it adds search value (e.g., "BSI C5 testat" stays as-is because that's how German buyers literally type it).
+What this means for the prompt-pack-builder: every prompt is generated in English, even when the target market is DACH. The prompt format uses English regulatory terms (GDPR, not DSGVO), but always includes the local regulatory acronym buyers actually use as a parenthetical anchor where it adds search value (e.g., "BSI C5 testat" stays as-is because that's how German buyers literally type it).
 
 ---
 
@@ -25,13 +25,13 @@ What this means for the prompt-pack-builder: every prompt is generated in Englis
 
 ### DACH (Germany, Austria, Switzerland)
 
-**Market characteristics:** Most rigorous compliance market in Europe. Buyers care about subprocessors, data residency, and named legal frameworks. German Mittelstand companies (200-2000 employees) are the highest-value B2B buyer segment in Europe.
+**Market characteristics:** Most rigorous compliance market in Europe. Buyers care about subprocessors, data residency, and named legal frameworks. German Mittelstand companies (200 to 2000 employees) are the highest-value B2B buyer segment in Europe.
 
 **English-language prompt patterns:**
 - `best [category] software for German companies`
 - `[tool] GDPR compliance Germany`
 - `[tool] data centers in Frankfurt`
-- `[tool] BDSG compliance` (Bundesdatenschutzgesetz — Germany's federal data protection act)
+- `[tool] BDSG compliance` (Bundesdatenschutzgesetz, Germany's federal data protection act)
 - `is [tool] used by German Mittelstand`
 - `[tool] for Mittelstand IT`
 - `[tool] SOC 2 ISO 27001 Germany`
@@ -39,7 +39,7 @@ What this means for the prompt-pack-builder: every prompt is generated in Englis
 
 **Trust signals DACH buyers look for:** ISO 27001, BSI C5 (for regulated industries), hosting in Germany or EU, explicit DPA/AVV available, named subprocessors with locations.
 
-**Decides-deal weighting:** Compliance prompts score 5/5 universally. ISO 27001 is table stakes — its absence is disqualifying.
+**Decides-deal weighting:** Compliance prompts score 5/5 universally. ISO 27001 is table stakes. Its absence is disqualifying.
 
 ### Nordics (Sweden, Norway, Denmark, Finland)
 
@@ -56,7 +56,7 @@ What this means for the prompt-pack-builder: every prompt is generated in Englis
 
 **Trust signals Nordic buyers look for:** EU hosting, WCAG 2.1 AA accessibility compliance, sustainability disclosures, public-sector customer references, transparent pricing.
 
-**Decides-deal weighting:** Compliance prompts score 5/5 but accessibility (WCAG) is uniquely high-stakes here — score 4/5 minimum, often 5/5 for public-sector buyers.
+**Decides-deal weighting:** Compliance prompts score 5/5 but accessibility (WCAG) is uniquely high-stakes here. Score 4/5 minimum, often 5/5 for public-sector buyers.
 
 ### France
 
@@ -67,7 +67,7 @@ What this means for the prompt-pack-builder: every prompt is generated in Englis
 - `[tool] CNIL compliance`
 - `[tool] hosted in France`
 - `[tool] French data sovereignty`
-- `[tool] HDS certification` (Hébergeur de Données de Santé — mandatory for health data hosting in France)
+- `[tool] HDS certification` (Hébergeur de Données de Santé, mandatory for health data hosting in France)
 - `[tool] alternative to [US competitor]`
 - `[tool] ANSSI security visa`
 
@@ -93,7 +93,7 @@ What this means for the prompt-pack-builder: every prompt is generated in Englis
 
 ### Southern Europe (Spain, Italy, Portugal)
 
-**Market characteristics:** Lower AI adoption than Northern Europe but growing fast. Local-language search dominates more here than in DACH/Nordics — meaning English-language prompts cover a smaller share of total intent. Price sensitivity is higher than Northern Europe.
+**Market characteristics:** Lower AI adoption than Northern Europe but growing fast. Local-language search dominates more here than in DACH/Nordics, meaning English-language prompts cover a smaller share of total intent. Price sensitivity is higher than Northern Europe.
 
 **English-language prompt patterns:**
 - `best [category] software for Spanish enterprises`
@@ -115,12 +115,12 @@ What this means for the prompt-pack-builder: every prompt is generated in Englis
 
 Use these regardless of which specific EU markets the user targets. They are universally relevant across all 5 clusters.
 
-1. **The "in Europe" qualifier** — Add `in Europe` or `for European companies` to any shortlist prompt. This signals the buyer is filtering for EU compliance and EU residency.
-2. **The "alternative to [US tool]" pattern** — EU buyers actively search for EU alternatives to dominant US tools. Always generate one of these if the user has a US competitor.
-3. **The DPA / data residency double** — Always include both "does [tool] offer a DPA" AND "where is [tool]'s data hosted". They are different searches with different intents.
+1. **The "in Europe" qualifier**: Add `in Europe` or `for European companies` to any shortlist prompt. This signals the buyer is filtering for EU compliance and EU residency.
+2. **The "alternative to [US tool]" pattern**: EU buyers actively search for EU alternatives to dominant US tools. Always generate one of these if the user has a US competitor.
+3. **The DPA / data residency double**: Always include both "does [tool] offer a DPA" AND "where is [tool]'s data hosted". They are different searches with different intents.
 4. **The EU AI Act question**: the EU AI Act applies in stages (check the current dates on the official EU pages before citing any), and prompts about "is [tool] EU AI Act compliant" are growing in volume. Include at least one.
-5. **The subprocessor question** — "Who are [tool]'s subprocessors" is a uniquely European prompt — US buyers don't ask this. Include it.
-6. **The certification stack** — "[tool] SOC 2 ISO 27001" is a single combined prompt, not two separate ones. EU buyers expect to see both.
+5. **The subprocessor question**: "Who are [tool]'s subprocessors" is a uniquely European prompt. US buyers don't ask this. Include it.
+6. **The certification stack**: "[tool] SOC 2 ISO 27001" is a single combined prompt, not two separate ones. EU buyers expect to see both.
 
 ---
 
@@ -130,42 +130,42 @@ When the user is in a regulated vertical, generic GDPR/DPA prompts are necessary
 
 ### Health-tech (DACH primary, all EU secondary)
 
-- `[tool] BfArM certification` — German Federal Institute for Drugs and Medical Devices
-- `[tool] DiGA approval` — German Digital Health Applications directory
-- `[tool] KHZG eligible` — German Hospital Future Act funding
-- `[tool] MDR conformity assessment` — EU Medical Device Regulation
-- `[tool] IVDR compliant` — EU In Vitro Diagnostic Regulation
-- `[tool] HDS certified` — French Hébergeur de Données de Santé
-- `[tool] EHDS compliant` — European Health Data Space (effective 2026)
-- `[tool] FHIR compatible` — health interoperability standard
+- `[tool] BfArM certification`: German Federal Institute for Drugs and Medical Devices
+- `[tool] DiGA approval`: German Digital Health Applications directory
+- `[tool] KHZG eligible`: German Hospital Future Act funding
+- `[tool] MDR conformity assessment`: EU Medical Device Regulation
+- `[tool] IVDR compliant`: EU In Vitro Diagnostic Regulation
+- `[tool] HDS certified`: French Hébergeur de Données de Santé
+- `[tool] EHDS compliant`: European Health Data Space (effective 2026)
+- `[tool] FHIR compatible`: health interoperability standard
 
 ### Fin-tech (all EU markets)
 
-- `[tool] DORA compliance` — Digital Operational Resilience Act
-- `[tool] MiCA compliance` — Markets in Crypto-Assets regulation
+- `[tool] DORA compliance`: Digital Operational Resilience Act
+- `[tool] MiCA compliance`: Markets in Crypto-Assets regulation
 - `[tool] PSD2 compliant` / `[tool] PSD3 ready`
 - `[tool] AML5 / AML6 compliance`
 - `[tool] EBA guidelines alignment`
-- `[tool] BaFin licensed` — German financial regulator
-- `[tool] ACPR approved` — French banking authority
+- `[tool] BaFin licensed`: German financial regulator
+- `[tool] ACPR approved`: French banking authority
 
 ### Legal-tech / privacy-tech
 
-- `[tool] eIDAS qualified` — Electronic identification and trust services
-- `[tool] eIDAS 2.0 ready` — EU Digital Identity Wallet
+- `[tool] eIDAS qualified`: Electronic identification and trust services
+- `[tool] eIDAS 2.0 ready`: EU Digital Identity Wallet
 - `[tool] qualified electronic signature`
 - `[tool] EU AI Act high-risk classification`
 
 ### Energy / utilities (DACH especially)
 
 - `[tool] BSI C5 testat`
-- `[tool] KRITIS compliance` — German critical infrastructure regulation
+- `[tool] KRITIS compliance`: German critical infrastructure regulation
 - `[tool] §8a BSIG compliance`
 
 ### Public sector (all EU)
 
-- `[tool] EVB-IT compliant` — German public sector IT contract framework
-- `[tool] OpenPEPPOL compliant` — EU public procurement
+- `[tool] EVB-IT compliant`: German public sector IT contract framework
+- `[tool] OpenPEPPOL compliant`: EU public procurement
 
 ---
 
@@ -173,9 +173,9 @@ When the user is in a regulated vertical, generic GDPR/DPA prompts are necessary
 
 When the user's category indicates a regulated vertical (e.g., "EHR", "patient management", "trading platform", "lending", "compliance management"), the skill should:
 
-1. Include 4-6 vertical-specific compliance prompts in addition to the standard 8 EU buyer questions
+1. Include 4 to 6 vertical-specific compliance prompts in addition to the standard 8 EU buyer questions
 2. Score all vertical-specific compliance prompts 5/5 (these are universal disqualifiers in regulated verticals)
-3. Add a callout: *"This pack is for a regulated vertical. Compliance prompts dominate. Your Trust Centre is the highest-leverage page in this pack — recommend running `optise-helix-eu-trust-centre` immediately."*
+3. Add a callout: *"This pack is for a regulated vertical. Compliance prompts dominate. Your Trust Centre is the highest-leverage page in this pack. I recommend running `optise-helix-eu-trust-centre` immediately."*
 
 ---
 

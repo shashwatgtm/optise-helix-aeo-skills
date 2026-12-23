@@ -1,12 +1,12 @@
 # RACE™ Scoring Rubric
 
 **Used by:** `optise-helix-race-audit` (primary).
-**Source:** Optise EU AEO Playbook, Section 6 (RACE™ — AI Agent Readiness Without Risk).
+**Source:** Optise EU AEO Playbook, Section 6 (RACE™: AI Agent Readiness Without Risk).
 **Trademark:** RACE™ is an Optise framework. Always use the trademark on first mention.
 
-The RACE framework scores a webpage on 4 signals for AI **agent** readiness — distinct from FITq, which scores AI **search citation** readiness. AI agents (the ones running multi-step buyer evaluation workflows) need different things than AI search engines.
+The RACE framework scores a webpage on 4 signals for AI **agent** readiness, distinct from FITq, which scores AI **search citation** readiness. AI agents (the ones running multi-step buyer evaluation workflows) need different things than AI search engines.
 
-Each signal scores 0-25, totaling 100. Same A/B/C/D/F grade bands as FITq.
+Each signal scores 0 to 25, totaling 100. Same A/B/C/D/F grade bands as FITq.
 
 ## Contents
 - Signal 1: Requirements
@@ -18,14 +18,14 @@ Each signal scores 0-25, totaling 100. Same A/B/C/D/F grade bands as FITq.
 
 ---
 
-## Signal 1 — Requirements (0-25)
+## Signal 1: Requirements (0 to 25)
 
 **Definition:** Does this page state what's needed to use the product clearly enough that an AI agent can verify fit before recommending?
 
 | Score | Criteria |
 |---|---|
 | **25** | Page lists prerequisites explicitly: required systems, data inputs, roles needed, time investment, technical skills. Each requirement is in extractable form (table or bullet list). Schema markup includes `Product` or `SoftwareApplication`. |
-| **20** | Most prerequisites listed, but 1-2 dimensions missing (e.g., time investment vague). |
+| **20** | Most prerequisites listed, but 1 to 2 dimensions missing (e.g., time investment vague). |
 | **15** | Some requirements stated but buried in prose. Hard for an agent to extract. |
 | **10** | Requirements implied but not stated. Agent would have to infer. |
 | **5** | Page is brand-led; requirements absent. |
@@ -38,13 +38,13 @@ Each signal scores 0-25, totaling 100. Same A/B/C/D/F grade bands as FITq.
 - Use of words: "requires", "needs", "must have", "depends on"
 
 **Common failure modes:**
-- "Easy to use, no setup required" — agents distrust this; they need specifics
+- "Easy to use, no setup required": agents distrust this; they need specifics
 - Implementation page with no prerequisites listed
 - Pricing page with no infrastructure requirements
 
 ---
 
-## Signal 2 — Actions (0-25)
+## Signal 2: Actions (0 to 25)
 
 **Definition:** Does this page describe the next-step process clearly enough that an AI agent can recommend a sequence?
 
@@ -66,19 +66,19 @@ Each signal scores 0-25, totaling 100. Same A/B/C/D/F grade bands as FITq.
 
 **Common failure modes:**
 - "Sign up to get started" with no actual sign-up flow shown
-- Implementation timeline given as a single sentence ("takes 4-6 weeks")
+- Implementation timeline given as a single sentence ("takes 4 to 6 weeks")
 - No ownership (who from buyer side does what)
 
 ---
 
-## Signal 3 — Constraints (0-25)
+## Signal 3: Constraints (0 to 25)
 
 **Definition:** Does this page honestly describe what the product is NOT good for? "Not ideal for" sections are the agent-readiness signal that distinguishes evaluable products from marketing-only ones.
 
 | Score | Criteria |
 |---|---|
-| **25** | Page contains an explicit "not ideal for" section with 3+ honest constraints. Constraints are specific (company size, vertical, use case) — not generic. The page recommends alternatives where the user isn't a fit. |
-| **20** | "Not ideal for" present but only 1-2 constraints, or constraints are vague ("complex enterprises"). |
+| **25** | Page contains an explicit "not ideal for" section with 3+ honest constraints. Constraints are specific (company size, vertical, use case), not generic. The page recommends alternatives where the user isn't a fit. |
+| **20** | "Not ideal for" present but only 1 to 2 constraints, or constraints are vague ("complex enterprises"). |
 | **15** | Constraints implied (e.g., "designed for SMB" implies not-for-enterprise). |
 | **10** | No constraints stated; agent has to infer from positive claims. |
 | **5** | Page makes universal claims ("works for any business"). |
@@ -97,7 +97,7 @@ Each signal scores 0-25, totaling 100. Same A/B/C/D/F grade bands as FITq.
 
 ---
 
-## Signal 4 — Evidence (0-25)
+## Signal 4: Evidence (0 to 25)
 
 **Definition:** Is the proof above the fold? Agents weigh evidence by visibility, not by depth. A claim without nearby proof is treated as a marketing assertion.
 
@@ -115,7 +115,7 @@ Each signal scores 0-25, totaling 100. Same A/B/C/D/F grade bands as FITq.
 - Customer logos with named permission ("used by [Company]")
 - Quantitative benchmarks with sources
 - Schema.org `Review`, `AggregateRating`, `Organization`
-- Position of proof (above vs below the fold — measure scroll position)
+- Position of proof (above vs below the fold). Measure scroll position.
 
 **Common failure modes:**
 - Customer logos in a slider with no attribution
@@ -131,11 +131,11 @@ Same as FITq:
 
 | Total | Grade | Meaning |
 |---|---|---|
-| 90-100 | **A** | Agent-ready. AI agents doing buyer evaluation will recommend or shortlist this page reliably. |
-| 75-89 | **B** | Close. Usually 1-2 fixes (often Constraints + Evidence) away. |
-| 60-74 | **C** | Fixable in 1-2 weeks. Usually missing the "not ideal for" section and proof above the fold. |
-| 40-59 | **D** | Major gaps. Page reads as marketing, not evaluation material. |
-| 0-39 | **F** | Page is invisible to AI agents. They will filter it out for vagueness. |
+| 90 to 100 | **A** | Agent-ready. AI agents doing buyer evaluation will recommend or shortlist this page reliably. |
+| 75 to 89 | **B** | Close. Usually 1 to 2 fixes (often Constraints + Evidence) away. |
+| 60 to 74 | **C** | Fixable in 1 to 2 weeks. Usually missing the "not ideal for" section and proof above the fold. |
+| 40 to 59 | **D** | Major gaps. Page reads as marketing, not evaluation material. |
+| 0 to 39 | **F** | Page is invisible to AI agents. They will filter it out for vagueness. |
 
 ---
 

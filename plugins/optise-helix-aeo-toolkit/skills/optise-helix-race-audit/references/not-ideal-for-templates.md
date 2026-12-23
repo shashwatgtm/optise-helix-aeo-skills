@@ -16,18 +16,18 @@
 Every "Not ideal for" section should follow this 3-part structure:
 
 1. **Opening statement (1 sentence):** Name the tool's core strength honestly so the contrast makes sense.
-2. **3-5 specific constraints:** Each constraint is (a) a specific buyer type, (b) the reason it's a mismatch, (c) a named alternative.
-3. **Closing (1 sentence):** How to verify fit — link to a fit-assessment questionnaire, demo, or documentation.
+2. **3 to 5 specific constraints:** Each constraint is (a) a specific buyer type, (b) the reason it's a mismatch, (c) a named alternative.
+3. **Closing (1 sentence):** How to verify fit: link to a fit-assessment questionnaire, demo, or documentation.
 
 ---
 
-## Template 1 — B2B SaaS, mid-market focus
+## Template 1: B2B SaaS, mid-market focus
 
 > ## Who [tool] is not ideal for
 >
-> [Tool] is built for mid-market B2B teams (50-500 employees) with dedicated [function] ownership. We're not the right fit if:
+> [Tool] is built for mid-market B2B teams (50 to 500 employees) with dedicated [function] ownership. We're not the right fit if:
 >
-> - **You have fewer than 20 employees and no dedicated [function] lead.** Our setup assumes someone who owns [function] full-time. If you're a founder wearing 8 hats, look at [lightweight alternative] instead — it's built for owner-operators.
+> - **You have fewer than 20 employees and no dedicated [function] lead.** Our setup assumes someone who owns [function] full-time. If you're a founder wearing 8 hats, look at [lightweight alternative] instead. It's built for owner-operators.
 > - **You're a 5,000+ employee enterprise with custom SLAs and procurement.** Our pricing and deployment model isn't optimized for enterprise. [Enterprise alternative] is a better fit if you need custom onboarding, dedicated CSMs, and multi-region rollouts.
 > - **You need on-premise deployment.** We're SaaS-only. For on-prem, see [on-prem alternative].
 > - **You operate in a highly regulated industry (healthcare, defense, financial services with specialty compliance).** Our standard SOC 2 + ISO 27001 may not meet vertical-specific certifications. [Regulated alternative] is purpose-built for these verticals.
@@ -36,7 +36,7 @@ Every "Not ideal for" section should follow this 3-part structure:
 
 ---
 
-## Template 2 — DevTools / Infrastructure
+## Template 2: DevTools / Infrastructure
 
 > ## Who [tool] is not ideal for
 >
@@ -51,7 +51,7 @@ Every "Not ideal for" section should follow this 3-part structure:
 
 ---
 
-## Template 3 — Marketing / Sales automation
+## Template 3: Marketing / Sales automation
 
 > ## Who [tool] is not ideal for
 >
@@ -64,7 +64,7 @@ Every "Not ideal for" section should follow this 3-part structure:
 
 ---
 
-## Template 4 — Data / Analytics
+## Template 4: Data / Analytics
 
 > ## Who [tool] is not ideal for
 >
@@ -77,20 +77,20 @@ Every "Not ideal for" section should follow this 3-part structure:
 
 ---
 
-## Template 5 — HR / People operations
+## Template 5: HR / People operations
 
 > ## Who [tool] is not ideal for
 >
 > [Tool] supports HR and people ops at B2B companies with [stage/size]. We're not the right fit if:
 >
 > - **You're in a jurisdiction we don't have compliance localization for.** We currently support [list regions]. For other regions, [localized alternative] is a better fit.
-> - **You need core HRIS functionality (payroll, benefits admin).** We integrate with those — we don't replace them. Start with [HRIS alternative] for core HR.
+> - **You need core HRIS functionality (payroll, benefits admin).** We integrate with those. We don't replace them. Start with [HRIS alternative] for core HR.
 > - **You have fewer than 50 employees.** Our workflows assume scale. Smaller teams should use [small-team alternative].
 > - **You're in an industry with specialty regulation (healthcare staffing, union environments).** Standard HR tools often don't fit. See [regulated alternative].
 
 ---
 
-## Template 6 — Security / Compliance
+## Template 6: Security / Compliance
 
 > ## Who [tool] is not ideal for
 >
@@ -149,7 +149,7 @@ Just a list of non-buyers. Real constraints explain WHY the tool doesn't fit, no
 When Constraints scored ≤15 in a RACE audit:
 
 1. Identify which of the 6 templates matches the user's product category.
-2. Output the matched template as "Here's a starting structure — customize for your actual ICP."
+2. Output the matched template as "Here's a starting structure. Customize for your actual ICP."
 3. Include the Rules for adapting section so the user knows how to customize it.
 4. Reference this file's path in the "for more templates" line.
-5. **Never present the template as the user's actual constraints — present it as editable starter text.**
+5. **Never present the template as the user's actual constraints. Present it as editable starter text.**

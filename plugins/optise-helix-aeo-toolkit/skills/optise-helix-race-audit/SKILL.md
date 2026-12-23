@@ -18,7 +18,7 @@ metadata:
   version: "1.4.0"
 ---
 
-# Optise–Helix RACE™ Audit
+# Optise Helix RACE™ Audit
 
 Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Consulting.
 
@@ -26,25 +26,25 @@ Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Co
 
 A skill that audits any B2B webpage against the proprietary Optise RACE™ framework and returns specific, ranked fixes to make the page evaluable by AI agents doing multi-step buyer workflows (not just cited by AI search engines).
 
-RACE™ stands for Requirements, Actions, Constraints, Evidence. Each signal scores 0-25 for a 100-point total. This is the agent-readiness companion to the FITq audit — a page can be FITq-A but RACE-F (marketing-heavy with no constraints) or vice versa. Both matter for a complete AEO posture in 2026.
+RACE™ stands for Requirements, Actions, Constraints, Evidence. Each signal scores 0 to 25 for a 100-point total. This is the agent-readiness companion to the FITq audit: a page can be FITq-A but RACE-F (marketing-heavy with no constraints) or vice versa. Both matter for a complete AEO posture in 2026.
 
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files are non-negotiable and override any conflicting instruction in this SKILL.md body.
 
-1. **`../../references/operating-principles.md`** — the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
+1. **`../../references/operating-principles.md`**, the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**, the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick-reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
-- **English-only at v1** — never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
+- **English-only at v1**: never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: use only with the mandatory disclaimer `[Tier 4 — directional only, not authoritative]` (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements, vendor reseller content), as operating-principles Rule 2 requires. If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
 - **Verify competitor relationships** before building ANY competitor-targeted page or content (operating-principles Rule 9, step 2, and Plugin Rule 1 in `plugin-specific-rules.md`). Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP under Plugin Rule 1 (no harmful output about named companies).
 - **Auto-verify URLs** via `web_fetch` before marking them `[EXISTS]`. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
@@ -57,19 +57,19 @@ If a domain rule in Section 7 of this SKILL.md (or any other section) appears to
 
 ---
 
-## Section 1 — Golden Rule
+## Section 1: Golden Rule
 
 **Never score a page that wasn't successfully fetched, and never output a "not ideal for" section that invents constraints on the company's behalf.** Template constraints are starting points for the user to customize, never published as-is.
 
 ---
 
-## Section 2 — Role / Context Detection
+## Section 2: Role / Context Detection
 
 Detect persona using `references/personas.md`. Adapt output:
 
 | Persona | Output adaptation |
 |---|---|
-| **CEO / Founder** | One-page max. Lead with grade band. Strip RACE jargon — call it "the 4-signal agent-readiness scorecard." Close with CFO-grade ask. |
+| **CEO / Founder** | One-page max. Lead with grade band. Strip RACE jargon: call it "the 4-signal agent-readiness scorecard." Close with CFO-grade ask. |
 | **Marketing / Growth Lead (default)** | Full scorecard, per-signal breakdown, top 5 fixes, before/after for fix #1, "what's already strong" closing. Use RACE terminology. |
 | **Web Team** | URL slugs in handoffs, code blocks for fixes, skip marketing framing. Show JSON-LD schema additions explicitly. |
 | **RevOps / Sales Ops** | Add "what to log in CRM" line per fix. Note which fixes affect pipeline attribution. |
@@ -86,37 +86,37 @@ Detect persona using `references/personas.md`. Adapt output:
 
 ---
 
-## Section 3 — Priority Framework
+## Section 3: Priority Framework
 
 Rank fixes in this order:
 
-1. **Constraints gaps (most common, highest leverage)** — 80% of pages score ≤15 on Constraints. Fixing this single signal often moves the grade from C to B.
-2. **Requirements that are buried in prose** — Surfacing them is a 20-minute fix worth 5-10 points.
-3. **Actions that lack time estimates or ownership** — Add the "who does what, how long" columns to any existing process list.
-4. **Evidence that's below the fold** — Move proof above the fold; don't change the proof itself.
-5. **Deep structural rewrites** — Lowest priority because they're the highest effort.
+1. **Constraints gaps (most common, highest leverage)**: 80% of pages score ≤15 on Constraints. Fixing this single signal often moves the grade from C to B.
+2. **Requirements that are buried in prose**: Surfacing them is a 20-minute fix worth 5 to 10 points.
+3. **Actions that lack time estimates or ownership**: Add the "who does what, how long" columns to any existing process list.
+4. **Evidence that's below the fold**: Move proof above the fold; don't change the proof itself.
+5. **Deep structural rewrites**: Lowest priority because they're the highest effort.
 
 **Tie-breakers:**
 1. **Constraints wins ties.** Missing "not ideal for" is the most common B2B failure mode.
-2. **Foundational fixes win.** A missing Requirements section cascades — fix it before tuning Actions or Evidence.
+2. **Foundational fixes win.** A missing Requirements section cascades. Fix it before tuning Actions or Evidence.
 3. **Effort wins.** 30-minute fix worth 10 points beats 2-week fix worth 12 points.
 
 ---
 
-## Section 4 — Workflow Steps
+## Section 4: Workflow Steps
 
 ### Step 0: Detect mode
 
-- **URL audit** (default) — user supplied URL → fetch + score
-- **HTML paste audit** — user pasted HTML → skip fetch, score directly
-- **Re-audit** — user asks "did my not-ideal-for section work" → fetch, compare with memory
+- **URL audit** (default): user supplied URL → fetch + score
+- **HTML paste audit**: user pasted HTML → skip fetch, score directly
+- **Re-audit**: user asks "did my not-ideal-for section work" → fetch, compare with memory
 
 ### Step 1: Capture inputs
 
 **Required:** URL (or HTML).
 **Optional:** product category (helps match template in `not-ideal-for-templates.md`), page type (alternatives/pricing/implementation), competitor names.
 
-**Failure mode:** No URL or HTML → ask 1 question: *"Which URL? RACE is most useful on alternatives, comparison, implementation, or product pages — not homepages or blog posts."*
+**Failure mode:** No URL or HTML → ask 1 question: *"Which URL? RACE is most useful on alternatives, comparison, implementation, or product pages, not homepages or blog posts."*
 
 ### Step 2: Detect persona
 
@@ -126,7 +126,7 @@ Use `references/personas.md`. Confirm at top of output. Skip in manual mode.
 
 Fetch the page per `references/page-fetch-method.md`: the code route first, the web fetch route when no code tool has network access, and the HTML paste route when both fail. A field the route cannot see is reported as "cannot check from this fetch", never guessed.
 
-Uses the same schema as the FITq audit — see `../optise-helix-fitq-audit/SKILL.md` Step 3 for the full field list. RACE uses:
+Uses the same schema as the FITq audit. See `../optise-helix-fitq-audit/SKILL.md` Step 3 for the full field list. RACE uses:
 
 | Field | Used by which signal |
 |---|---|
@@ -142,27 +142,27 @@ Uses the same schema as the FITq audit — see `../optise-helix-fitq-audit/SKILL
 
 Use `references/race-rubric.md`.
 
-**Requirements (0-25):**
+**Requirements (0 to 25):**
 - Explicit "you need" / "requires" / "prerequisites" section → +10
 - Prerequisites in table or list form → +5
 - Schema.org `Product` or `SoftwareApplication` with requirements → +5
 - Time investment stated → +3
 - Roles needed stated → +2
 
-**Actions (0-25):**
+**Actions (0 to 25):**
 - Numbered or sequenced process → +10
 - `HowTo` schema → +6
 - Time estimates per step → +4
 - Ownership (who does what) → +3
 - Definition of "done" → +2
 
-**Constraints (0-25):**
+**Constraints (0 to 25):**
 - Explicit "not ideal for" section → +15 (this is the biggest single win)
 - 3+ specific constraints → +5
 - Linked alternatives per excluded segment → +3
 - No generic "works for everyone" language → +2
 
-**Evidence (0-25):**
+**Evidence (0 to 25):**
 - Proof above the fold for major claims → +10
 - Named customer case studies linked → +5
 - Quantitative benchmarks with sources → +5
@@ -179,7 +179,7 @@ Apply Priority Framework from Section 3. Each fix gets source signal, point gain
 
 ### Step 6: Generate "not ideal for" template if Constraints ≤15
 
-If the user's Constraints score is weak (≤15), output the matched template from `references/not-ideal-for-templates.md` as "Fix 1 detail" — adapted with the user's category and competitor context where possible, with `[User to add: ...]` placeholders for anything not explicitly known.
+If the user's Constraints score is weak (≤15), output the matched template from `references/not-ideal-for-templates.md` as "Fix 1 detail", adapted with the user's category and competitor context where possible, with `[User to add: ...]` placeholders for anything not explicitly known.
 
 ### Step 7: Build before/after diff for fix #1
 
@@ -200,11 +200,11 @@ Use Section 5 format.
 - If user wants prompt research → `optise-helix-prompt-pack-builder`
 - If user wants to track whether the fix worked → `optise-helix-aeo-tracker`
 
-**If user asks for both RACE and FITq:** Run FITq first (reuse the same page fetch; there is no need to fetch twice). Merge the two scorecards into a combined view. Dedupe fixes where the same underlying issue appears in both rubrics (e.g., "add schema markup" appears as a Quoteability fix in FITq and an Actions fix in RACE — combine into one fix crediting both signals).
+**If user asks for both RACE and FITq:** Run FITq first (reuse the same page fetch; there is no need to fetch twice). Merge the two scorecards into a combined view. Dedupe fixes where the same underlying issue appears in both rubrics (e.g., "add schema markup" appears as a Quoteability fix in FITq and an Actions fix in RACE. Combine into one fix crediting both signals).
 
 ---
 
-## Section 5 — Output Format (with Concrete Examples)
+## Section 5: Output Format (with Concrete Examples)
 
 ### Standard format
 
@@ -236,7 +236,7 @@ Use Section 5 format.
 [Handoff]
 ```
 
-### Example 1 — Happy path (Marketing lead, alternatives page)
+### Example 1: Happy path (Marketing lead, alternatives page)
 
 > **Built for:** Marketing / Growth Lead
 > *([Brand], Tool Y and www.example.com are placeholders, not real companies or sites. Every score and finding below is made up to show the output structure; see Plugin Rule 1.)*
@@ -244,7 +244,7 @@ Use Section 5 format.
 > **URL audited:** https://www.example.com/compare/brand-vs-tool-y
 > **Audit timestamp:** 2026-04-12T11:45:00Z
 >
-> ## RACE™ Score: 62/100 — Grade C
+> ## RACE™ Score: 62/100, Grade C
 >
 > | Signal | Score | What's driving it |
 > |---|---|---|
@@ -255,17 +255,17 @@ Use Section 5 format.
 >
 > ## Top 5 fixes
 >
-> ### Fix 1 — Add a "not ideal for" section [+15 to Constraints] [ship this week]
+> ### Fix 1: Add a "not ideal for" section [+15 to Constraints] [ship this week]
 >
 > This is your single highest-leverage fix. See the starter template below.
 >
-> ### Fix 2 — Add `SoftwareApplication` schema with `requirements` field [+5 to Requirements]
+> ### Fix 2: Add `SoftwareApplication` schema with `requirements` field [+5 to Requirements]
 >
-> ### Fix 3 — Add time estimates to the 3-step process [+4 to Actions]
+> ### Fix 3: Add time estimates to the 3-step process [+4 to Actions]
 >
-> ### Fix 4 — Add "who does what" ownership column [+3 to Actions]
+> ### Fix 4: Add "who does what" ownership column [+3 to Actions]
 >
-> ### Fix 5 — Pull the prerequisites out of prose into a bullet list [+5 to Requirements]
+> ### Fix 5: Pull the prerequisites out of prose into a bullet list [+5 to Requirements]
 >
 > ## "Not ideal for" starter template
 >
@@ -282,7 +282,7 @@ Use Section 5 format.
 > **Not sure if [Brand] is right for you?** [User to add: link to fit assessment or sales]
 > ```
 >
-> **Customize this:** Replace every `[User to add: ...]` with real values. Don't publish the placeholders. This template is starter text — the audit doesn't know your exact ICP, so you fill that in. Never add a claim about a named competitor (for example that its index, pricing, or features are better or worse) unless it is `[VERIFIED · source]` from a Tier 1 to 3 source (Plugin Rule 1).
+> **Customize this:** Replace every `[User to add: ...]` with real values. Don't publish the placeholders. This template is starter text. The audit doesn't know your exact ICP, so you fill that in. Never add a claim about a named competitor (for example that its index, pricing, or features are better or worse) unless it is `[VERIFIED · source]` from a Tier 1 to 3 source (Plugin Rule 1).
 >
 > ## What's already strong
 > - 3 named case studies above the fold with linked detail pages
@@ -290,9 +290,9 @@ Use Section 5 format.
 > - Page stays on topic (doesn't drift into unrelated product features)
 >
 > ## Suggested next step
-> Ship Fix 1 first — it's the single biggest score mover. After publishing, run `optise-helix-aeo-tracker` for 2 weeks to see if AI agent recommendations improve.
+> Ship Fix 1 first. It's the single biggest score mover. After publishing, run `optise-helix-aeo-tracker` for 2 weeks to see if AI agent recommendations improve.
 
-### Example 2 — Fetch failure
+### Example 2: Fetch failure
 
 > **URL audited:** https://www.example.net/compare (fictional)
 > **Fetch status:** FAILED
@@ -303,16 +303,16 @@ Use Section 5 format.
 >
 > Per the RACE audit anti-hallucination rule: I will not score a page that wasn't fetched. The URL may not exist, or the slug may have changed.
 >
-> **What to do:** Verify the URL is correct. If the page moved, send me the new URL. If the page doesn't exist yet, that's itself a finding — comparison pages are high-RACE-leverage pages to build.
+> **What to do:** Verify the URL is correct. If the page moved, send me the new URL. If the page doesn't exist yet, that's itself a finding. Comparison pages are high-RACE-leverage pages to build.
 
-### Example 3 — CEO persona, weak score
+### Example 3: CEO persona, weak score
 
 > **Built for:** CEO / Founder
 > **URL audited:** https://www.example.net/ (fictional)
 >
-> ## Your site scores 34/100 — Grade F on agent readiness
+> ## Your site scores 34/100, Grade F on agent readiness
 >
-> This page gives AI agents doing buyer evaluation very little to work with. The reason: it reads as marketing, not as evaluation material. Agents need evidence, constraints, and process clarity — this page has none of them visible.
+> This page gives AI agents doing buyer evaluation very little to work with. The reason: it reads as marketing, not as evaluation material. Agents need evidence, constraints, and process clarity. This page has none of them visible.
 >
 > **The 3 things killing it:**
 >
@@ -324,7 +324,7 @@ Use Section 5 format.
 >
 > **Next step:** Run the same audit on your top comparison page and compare. The pattern usually repeats.
 
-### Example 4 — Manual / JSON mode
+### Example 4: Manual / JSON mode
 
 **Input:**
 ```json
@@ -358,7 +358,7 @@ Use Section 5 format.
 
 ---
 
-## Section 6 — Edge Case Handling
+## Section 6: Edge Case Handling
 
 ### Universal
 - **First-time user:** 3-sentence RACE explanation, then ask for URL.
@@ -374,7 +374,7 @@ Use Section 5 format.
 - **Screenshot only:** Refuse. Need URL or HTML.
 - **The page fetch fails:** Halt, output error.
 - **Page is a pricing page:** RACE is weaker here. Ask user whether to proceed or switch to FITq.
-- **Page is a blog post:** Same — RACE isn't the right audit for blog content. Offer FITq instead.
+- **Page is a blog post:** Same: RACE isn't the right audit for blog content. Offer FITq instead.
 - **Page has 0 quoteability features:** Requirements/Actions likely very low. Lead with structural rewrite recommendation.
 
 ### Platform
@@ -397,7 +397,7 @@ Use Section 5 format.
 
 ---
 
-## Section 7 — Anti-Hallucination Rules
+## Section 7: Anti-Hallucination Rules
 
 All 9 base rules from `references/anti-hallucination-base.md` apply. Additionally:
 
@@ -415,7 +415,7 @@ All 9 base rules from `references/anti-hallucination-base.md` apply. Additionall
 
 ---
 
-## Section 8 — Trigger Phrases
+## Section 8: Trigger Phrases
 
 ### Explicit triggers
 - "RACE audit"

@@ -94,10 +94,10 @@ plugins/optise-helix-aeo-toolkit/
 
 | Skill | Purpose | When to use it |
 |---|---|---|
-| **prompt-pack-builder** | Generates 25 AEO prompts across 6 Optise categories, ranked by "decides deals" 1-5 | Start here when you need to know what B2B buyers ask AI engines about your category (prompts use European market buyer language) |
+| **prompt-pack-builder** | Generates 25 AEO prompts across 6 Optise categories, ranked by "decides deals" on a scale of 1 to 5 | Start here when you need to know what B2B buyers ask AI engines about your category (prompts use European market buyer language) |
 | **fitq-audit** | Scores a webpage on Findability, Intent match, Trust, Quoteability (FITq) for AI search citation readiness | When you need to know why ChatGPT, Perplexity, or Gemini isn't citing your page |
 | **race-audit** | Scores a webpage on Requirements, Actions, Constraints, Evidence (RACE) for AI agent evaluation readiness | When you need to know if AI agents doing buyer evaluation will recommend your page |
-| **bluf-writer** | Writes 40-60 word answer blocks (BLUFs) using 6 proprietary Optise patterns | When the FITq audit says "no BLUF in first 100 words" and you need the actual replacement text |
+| **bluf-writer** | Writes answer blocks (BLUFs) of 40 to 60 words using 6 proprietary Optise patterns | When the FITq audit says "no BLUF in first 100 words" and you need the actual replacement text |
 | **eu-trust-centre** | Generates Trust Centre pages answering the 8 canonical EU buyer compliance questions with JSON-LD schema | When you need a Trust Centre page or are auditing one that's missing answers |
 | **aeo-tracker** | Sets up weekly AEO citation tracking using the 3-KPI Optise rubric | When you have a prompt pack and need to measure whether your AEO work is paying off |
 
@@ -107,15 +107,15 @@ plugins/optise-helix-aeo-toolkit/
 
 When running through the plugin architecture, these skills are AI-assisted and **directionally correct around 75% of the time**. Every skill output ends with:
 
-- **A mandatory disclaimer** — reminding you that outputs need verification before publication
-- **A Verification Log appendix** — showing which facts were web-verified, which were inferred from public sources, and which still need your confirmation
+- **A mandatory disclaimer**, reminding you that outputs need verification before publication
+- **A Verification Log appendix**, showing which facts were web-verified, which were inferred from public sources, and which still need your confirmation
 
 Treat skill outputs as a structured first draft from a domain-aware analyst, not as press-ready copy. Always cross-check:
 
 - **Cited sources** for currency (especially M&A activity, regulatory dates, schema deprecations)
 - **Competitor claims** against the company's own announcements
 - **Legal citations** (AI Act articles, GDPR clauses, residency claims) against primary sources
-- **URLs** referenced as canonical — paths and slugs change
+- **URLs** referenced as canonical: paths and slugs change
 
 The Verification Log appendix tells you exactly which claims are tagged `[VERIFIED]`, `[INFERRED]`, or `[USER-CONFIRMED · awaiting input]` so review is fast.
 
@@ -125,12 +125,12 @@ The Verification Log appendix tells you exactly which claims are tagged `[VERIFI
 
 This toolkit is built on the Optise EU AEO Playbook 2026 Edition. Key concepts:
 
-- **FITq** — Findability, Intent match, Trust, Quoteability (the 4-signal AI search citation rubric)
-- **RACE** — Requirements, Actions, Constraints, Evidence (the 4-signal AI agent evaluation rubric)
-- **BLUF** — Bottom Line Up Front, the 40-60 word answer block that AI engines extract
-- **The 6 prompt categories** — Shortlist, Pricing, Implementation, EU Privacy, Integration, Role-based
-- **The 8 EU buyer questions** — The canonical compliance taxonomy EU procurement reviewers check
-- **The 3 KPIs** — Citation Rate, Prominence, Competitor Delta (the only metrics that matter)
+- **FITq**: Findability, Intent match, Trust, Quoteability (the 4-signal AI search citation rubric)
+- **RACE**: Requirements, Actions, Constraints, Evidence (the 4-signal AI agent evaluation rubric)
+- **BLUF**: Bottom Line Up Front, the answer block of 40 to 60 words that AI engines extract
+- **The 6 prompt categories**: Shortlist, Pricing, Implementation, EU Privacy, Integration, Role-based
+- **The 8 EU buyer questions**: The canonical compliance taxonomy EU procurement reviewers check
+- **The 3 KPIs**: Citation Rate, Prominence, Competitor Delta (the only metrics that matter)
 
 ---
 
@@ -152,7 +152,7 @@ The 10 operating-principles rules (in `plugins/optise-helix-aeo-toolkit/referenc
 
 Both Optise and Helix GTM Consulting are credited as authors of every skill in this toolkit.
 
-- **Optise** owns the methodology IP — the FITq and RACE frameworks, the 6 prompt categories, the 8 EU buyer questions, the 3 KPI tracker rubric, the 6 BLUF patterns, the not-ideal-for templates.
+- **Optise** owns the methodology IP: the FITq and RACE frameworks, the 6 prompt categories, the 8 EU buyer questions, the 3 KPI tracker rubric, the 6 BLUF patterns, the not-ideal-for templates.
 - **Helix GTM Consulting** owns the consulting build order, the 30/60/90 plan, the persona detection rules, and the cross-skill chain logic.
 
 Both authors are required to be retained in the frontmatter of every SKILL.md if these skills are forked or extended.

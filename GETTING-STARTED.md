@@ -8,7 +8,7 @@ The toolkit is designed for English-language websites: the page you audit and th
 
 ## Access
 
-The full v1.3 experience — 10-rule operating framework, Verification Log appendix, mandatory disclaimer, claim tagging — requires the plugin marketplace architecture in **Claude Code** or **Cowork**.
+The full v1.3 experience (10-rule operating framework, Verification Log appendix, mandatory disclaimer, claim tagging) requires the plugin marketplace architecture in **Claude Code** or **Cowork**.
 
 ```
 # Claude Code
@@ -30,10 +30,10 @@ claude.ai uploads run the core skill logic but don't load the shared v1.3 refere
 
 Start here. Every other skill builds on this output.
 
-"Build a prompt pack for [your company]. We sell [product category] to [buyer persona] in [EU market — e.g. DACH, France, Nordics]. Our top 3 competitors are [Competitor A], [Competitor B], [Competitor C]."
+"Build a prompt pack for [your company]. We sell [product category] to [buyer persona] in [EU market, e.g. DACH, France, Nordics]. Our top 3 competitors are [Competitor A], [Competitor B], [Competitor C]."
 
 What you should see:
-- 25 AEO prompts ranked by "decides deals" 1-5
+- 25 AEO prompts ranked by "decides deals" on a scale of 1 to 5
 - Coverage across 6 Optise categories (Shortlist, Pricing, Implementation, EU Privacy, Integration, Role-based)
 - A top-10 list ordered by build priority, with each prompt mapped to a target page
 - A handoff suggestion to the next skill (for example `eu-trust-centre` if several prompts are EU Privacy prompts and you have no Trust Centre page)
@@ -42,7 +42,7 @@ What you should see:
 
 ### Test 2: Audit a specific page
 
-"Run a FITq audit on [URL — e.g. https://www.yourcompany.com/pricing] for the prompt 'best [your category] for European mid-market'."
+"Run a FITq audit on [URL, e.g. https://www.yourcompany.com/pricing] for the prompt 'best [your category] for European mid-market'."
 
 What you should see:
 - A 4-signal score: Findability, Intent match, Trust, Quoteability
@@ -57,16 +57,16 @@ What you should see:
 
 What you should see:
 - Answers to all 8 canonical EU buyer compliance questions
-- JSON-LD schema for each answer (with currency-checked schema types — no deprecated FAQPage if irrelevant)
+- JSON-LD schema for each answer (with currency-checked schema types, no deprecated FAQPage if irrelevant)
 - Explicit `[User to add: ...]` placeholders for facts you didn't supply
 - AI Act classification correctly applied if AI features are described (Annex III high-risk vs. limited-risk)
 - A Verification Log appendix tagging each claim as `[VERIFIED]`, `[INFERRED]`, or `[USER-CONFIRMED · awaiting input]`
 
 ## Other skills in the toolkit
 
-- **race-audit** — Use when you need an AI agent evaluation score (different from FITq, focused on Requirements/Actions/Constraints/Evidence for autonomous buying agents)
-- **bluf-writer** — Use after fitq-audit flags low quoteability — generates the actual replacement text using 6 Optise BLUF patterns
-- **aeo-tracker** — Use after prompt-pack-builder — sets up weekly tracking on the 3 KPIs (Citation Rate, Prominence, Competitor Delta)
+- **race-audit**: Use when you need an AI agent evaluation score (different from FITq, focused on Requirements/Actions/Constraints/Evidence for autonomous buying agents)
+- **bluf-writer**: Use after fitq-audit flags low quoteability. It generates the actual replacement text using 6 Optise BLUF patterns.
+- **aeo-tracker**: Use after prompt-pack-builder. It sets up weekly tracking on the 3 KPIs (Citation Rate, Prominence, Competitor Delta).
 
 ## Tips for best results
 
@@ -74,7 +74,7 @@ What you should see:
 
 **Specify the EU market.** "DACH" produces different prompt patterns than "France" or "Nordics" because regulatory acronyms (BSI C5, DiGA, DORA, ANSSI SecNumCloud) and buyer language differ.
 
-**Provide actual URLs for audits.** `fitq-audit` and `race-audit` need a real, live, public URL. The skill web-fetches the page — paywalled or login-gated URLs return useful errors but no audit.
+**Provide actual URLs for audits.** `fitq-audit` and `race-audit` need a real, live, public URL. The skill web-fetches the page. Paywalled or login-gated URLs return useful errors but no audit.
 
 **Read the Verification Log.** Every skill output ends with one. Claims tagged `[USER-CONFIRMED · awaiting input]` are the highest-priority items to address before publishing.
 

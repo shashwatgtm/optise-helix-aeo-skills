@@ -1,4 +1,4 @@
-# "Decides Deals" Scoring Rubric (1-5)
+# "Decides Deals" Scoring Rubric (1 to 5)
 
 **Used by:** `optise-helix-prompt-pack-builder` exclusively.
 **Purpose:** Make the prompt scoring repeatable across users and runs. Two different users running the skill on the same input should get the same scores within ±1 point.
@@ -9,7 +9,7 @@ The score is **NOT search volume**. It is the strength of the link between answe
 
 ## The 5 levels
 
-### 5/5 — Disqualifier
+### 5/5: Disqualifier
 A buyer who gets a wrong answer here ELIMINATES you from the shortlist. There is no recovery.
 
 **Examples:**
@@ -22,8 +22,8 @@ A buyer who gets a wrong answer here ELIMINATES you from the shortlist. There is
 
 **Heuristic test:** If a buyer who got a wrong answer would silently move to your competitor without telling you, this is a 5.
 
-### 4/5 — Accelerator
-A buyer who gets a good answer here moves SIGNIFICANTLY faster. Saves them 1-2 internal cycles.
+### 4/5: Accelerator
+A buyer who gets a good answer here moves SIGNIFICANTLY faster. Saves them 1 to 2 internal cycles.
 
 **Examples:**
 - `how long does [tool] implementation take`
@@ -34,7 +34,7 @@ A buyer who gets a good answer here moves SIGNIFICANTLY faster. Saves them 1-2 i
 
 **Heuristic test:** If a buyer who got a good answer would advance to a demo or trial 2 weeks faster, this is a 4.
 
-### 3/5 — Confidence builder
+### 3/5: Confidence builder
 A buyer gains confidence but doesn't change their decision. Useful but not deal-deciding.
 
 **Examples:**
@@ -46,7 +46,7 @@ A buyer gains confidence but doesn't change their decision. Useful but not deal-
 
 **Heuristic test:** If a good answer makes the buyer feel safer but they would have advanced anyway, this is a 3.
 
-### 2/5 — Awareness reinforcer
+### 2/5: Awareness reinforcer
 A buyer notices but it doesn't move the deal in any meaningful direction. Brand-building, not pipeline.
 
 **Examples:**
@@ -57,7 +57,7 @@ A buyer notices but it doesn't move the deal in any meaningful direction. Brand-
 
 **Heuristic test:** If the buyer would forget the answer 5 minutes later, this is a 2.
 
-### 1/5 — Educational
+### 1/5: Educational
 Pure learning intent. No buyer with budget is asking this.
 
 **Examples:**
@@ -82,7 +82,7 @@ When two prompts feel like the same score, apply in order:
 
 ## Worked examples
 
-### Example 1 — B2B revenue intelligence in DACH
+### Example 1: B2B revenue intelligence in DACH
 
 | Prompt | Category | Score | Why |
 |---|---|---|---|
@@ -94,14 +94,14 @@ When two prompts feel like the same score, apply in order:
 | `best revenue intelligence tools 2026` | Shortlist | 3/5 | Confidence, no specific competitor |
 | `what is revenue intelligence` | Shortlist | 1/5 | Educational, drop |
 
-### Example 2 — Tie-breaker in action
+### Example 2: Tie-breaker in action
 
 Two prompts both score 5/5 in initial ranking:
 - `[Salesforce] vs [you]` (competitor-named, shortlist)
 - `is [you] GDPR compliant` (compliance, EU)
 
-In a DACH market: GDPR wins (rule 4 — EU compliance beats everything in EU).
-In a US market: Salesforce-vs-you wins (rule 2 — competitor-named in non-EU).
+In a DACH market: GDPR wins (rule 4: EU compliance beats everything in EU).
+In a US market: Salesforce-vs-you wins (rule 2: competitor-named in non-EU).
 
 ---
 
@@ -109,7 +109,7 @@ In a US market: Salesforce-vs-you wins (rule 2 — competitor-named in non-EU).
 
 1. **Search volume.** A prompt with 100 searches/month at 5/5 beats a prompt with 10,000 searches/month at 3/5.
 2. **Difficulty to win.** Hard-to-win 5/5 prompts still rank above easy-to-win 3/5 prompts. The skill is for prioritization, not for excuses.
-3. **The user's existing rankings.** If the user already has a page that wins a 4/5 prompt, that prompt still scores 4/5 — but the skill marks it `[ALREADY WINNING]` in the target page column instead of `[TO BUILD]`.
+3. **The user's existing rankings.** If the user already has a page that wins a 4/5 prompt, that prompt still scores 4/5, but the skill marks it `[ALREADY WINNING]` in the target page column instead of `[TO BUILD]`.
 
 ---
 
@@ -119,11 +119,11 @@ If your scoring distribution looks like this for a 25-prompt pack, you've calibr
 
 | Score | Count | % |
 |---|---|---|
-| 5/5 | 6-8 | ~25-30% |
-| 4/5 | 8-10 | ~35-40% |
-| 3/5 | 5-7 | ~25-30% |
-| 2/5 | 1-3 | ~5-10% |
-| 1/5 | 0-1 | <5% |
+| 5/5 | 6 to 8 | ~25% to 30% |
+| 4/5 | 8 to 10 | ~35% to 40% |
+| 3/5 | 5 to 7 | ~25% to 30% |
+| 2/5 | 1 to 3 | ~5% to 10% |
+| 1/5 | 0 to 1 | <5% |
 
-If you have 15+ prompts at 5/5, you're inflating scores — the user will lose trust. Re-rank.
-If you have <3 prompts at 5/5, you're missing disqualifier prompts — the pack is too soft. Add competitor-vs-you and EU compliance prompts.
+If you have 15+ prompts at 5/5, you're inflating scores. The user will lose trust. Re-rank.
+If you have <3 prompts at 5/5, you're missing disqualifier prompts. The pack is too soft. Add competitor-vs-you and EU compliance prompts.

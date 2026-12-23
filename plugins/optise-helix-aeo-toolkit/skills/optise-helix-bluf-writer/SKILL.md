@@ -18,7 +18,7 @@ metadata:
   version: "1.4.0"
 ---
 
-# Optise–Helix BLUF Writer
+# Optise Helix BLUF Writer
 
 Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Consulting.
 
@@ -31,27 +31,27 @@ Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Co
 
 The full run also gives the shorter variants. This example shows the shape of the output only. Its facts belong to that page on that date. Always fetch the user's own page, and never reuse these facts for another page.
 
-Writes self-contained 40-60 word answer blocks that AI search engines cite. BLUFs follow one of 6 proprietary Optise patterns matched to the buyer's specific prompt type — never blended, never padded with marketing language.
+Writes self-contained answer blocks of 40 to 60 words that AI search engines cite. BLUFs follow one of 6 proprietary Optise patterns matched to the buyer's specific prompt type, never blended, never padded with marketing language.
 
 This skill is the text-generation partner to `optise-helix-fitq-audit`. When the FITq audit flags "no BLUF in first 100 words" as a fix, this skill writes the actual replacement text.
 
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files are non-negotiable and override any conflicting instruction in this SKILL.md body.
 
-1. **`../../references/operating-principles.md`** — the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
+1. **`../../references/operating-principles.md`**, the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**, the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick-reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
-- **English-only at v1** — never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
+- **English-only at v1**: never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: use only with the mandatory disclaimer `[Tier 4 — directional only, not authoritative]` (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements, vendor reseller content), as operating-principles Rule 2 requires. If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
 - **Verify competitor relationships** before building ANY competitor-targeted page or content (operating-principles Rule 9, step 2, and Plugin Rule 1 in `plugin-specific-rules.md`). Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP under Plugin Rule 1 (no harmful output about named companies).
 - **Auto-verify URLs** via `web_fetch` before marking them `[EXISTS]`. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
@@ -64,13 +64,13 @@ If a domain rule in Section 7 of this SKILL.md (or any other section) appears to
 
 ---
 
-## Section 1 — Golden Rule
+## Section 1: Golden Rule
 
-**Every BLUF must match exactly one of the 6 Optise patterns, hit 40-60 words, contain at least one numeric anchor, and answer the buyer's prompt without marketing superlatives.** No blending patterns, no adjectives without proof, no hedging.
+**Every BLUF must match exactly one of the 6 Optise patterns, hit 40 to 60 words, contain at least one numeric anchor, and answer the buyer's prompt without marketing superlatives.** No blending patterns, no adjectives without proof, no hedging.
 
 ---
 
-## Section 2 — Role / Context Detection
+## Section 2: Role / Context Detection
 
 Detect persona using `references/personas.md`. Adapt output:
 
@@ -91,7 +91,7 @@ Detect persona using `references/personas.md`. Adapt output:
 
 ---
 
-## Section 3 — Priority Framework
+## Section 3: Priority Framework
 
 When selecting a pattern for a given buyer prompt, apply in order:
 
@@ -109,28 +109,28 @@ When selecting a pattern for a given buyer prompt, apply in order:
 
 ---
 
-## Section 4 — Workflow Steps
+## Section 4: Workflow Steps
 
 ### Step 0: Detect mode
 
-- **New BLUF** (default) — user wants a fresh BLUF for a specific prompt
-- **Rewrite mode** — user has an existing intro and wants it rewritten → score against 6 patterns first, then rewrite
-- **Voice-match mode** — user pastes 200+ words of existing page copy and wants the BLUF in that voice
+- **New BLUF** (default): user wants a fresh BLUF for a specific prompt
+- **Rewrite mode**: user has an existing intro and wants it rewritten → score against 6 patterns first, then rewrite
+- **Voice-match mode**: user pastes 200+ words of existing page copy and wants the BLUF in that voice
 
-**If mode is rewrite:** Step 1 captures the existing BLUF verbatim. Step 1a: score the existing BLUF against the 6 patterns and 7 rules — identify which pattern it's attempting, count its words, check each rule, name violations. Step 1b: announce the diagnosis to the user in 2-3 lines (e.g., *"Your current BLUF attempts Pattern 4 but has no comparative verdict and uses 2 banned superlatives. 72 words, 12 over the ceiling."*). Step 1c: proceed to Step 4 (pattern match) and Step 5 (write 3 variants) using the diagnosis as context for what NOT to repeat.
+**If mode is rewrite:** Step 1 captures the existing BLUF verbatim. Step 1a: score the existing BLUF against the 6 patterns and 7 rules. Identify which pattern it's attempting, count its words, check each rule, name violations. Step 1b: announce the diagnosis to the user in 2 to 3 lines (e.g., *"Your current BLUF attempts Pattern 4 but has no comparative verdict and uses 2 banned superlatives. 72 words, 12 over the ceiling."*). Step 1c: proceed to Step 4 (pattern match) and Step 5 (write 3 variants) using the diagnosis as context for what NOT to repeat.
 
 ### Step 1: Capture inputs
 
 **Required:**
 - Buyer prompt (the question the BLUF should answer)
-- 3-5 proof points (facts, stats, differentiators)
+- 3 to 5 proof points (facts, stats, differentiators)
 
 **Optional:**
 - Voice sample (200+ words of existing page copy)
 - Target page type
 - EU market context
 
-**Failure mode:** If proof points missing → ask once: *"I need 3-5 specific proof points to write a defensible BLUF. Stats, customer outcomes, or differentiators — what are yours? Without these, any BLUF I write is marketing filler."*
+**Failure mode:** If proof points missing → ask once: *"I need 3 to 5 specific proof points to write a defensible BLUF. Stats, customer outcomes, or differentiators: what are yours? Without these, any BLUF I write is marketing filler."*
 
 ### Step 2: Detect persona
 
@@ -146,7 +146,7 @@ If user provided a voice sample:
 
 Use Priority Framework from Section 3 to pick exactly one of the 6 patterns in `references/bluf-patterns.md`.
 
-**Failure mode:** If the prompt is too broad to answer in 40-60 words (e.g., "how do I do AEO"), flag it: *"This prompt is too broad for a 40-60 word BLUF. Narrow it (e.g., 'how to audit one page for AEO') or accept a 100-word answer block that won't match the BLUF pattern."*
+**Failure mode:** If the prompt is too broad to answer in 40 to 60 words (e.g., "how do I do AEO"), flag it: *"This prompt is too broad for a BLUF of 40 to 60 words. Narrow it (e.g., 'how to audit one page for AEO') or accept a 100-word answer block that won't match the BLUF pattern."*
 
 ### Step 5: Write 3 variants (40, 50, 60 words)
 
@@ -155,20 +155,20 @@ For each variant:
 2. Substitute user's proof points into the pattern
 3. Match the voice profile if provided (otherwise use neutral professional tone)
 4. Validate against the 7 rules in `references/bluf-patterns.md`:
-   - 40-60 words (count exactly)
+   - 40 to 60 words (count exactly)
    - Answer-first structure
    - Buyer-native language
    - No banned superlatives
    - Self-contained
    - Single pattern
    - At least 1 numeric anchor
-5. Validate against anti-patterns — rewrite if any match
+5. Validate against anti-patterns: rewrite if any match
 
 ### Step 6: Pick the recommended variant
 
 Usually the 50-word middle is the safest pick. Exceptions:
 - **50+ words of proof points** → pick the 60-word variant
-- **Only 2-3 numeric proof points** → pick the 40-word variant
+- **Only 2 to 3 numeric proof points** → pick the 40-word variant
 - **Technical audience** → pick longer to include specifics
 - **CEO audience** → pick 40-word for brevity
 
@@ -184,7 +184,7 @@ Use Section 5 format.
 
 ---
 
-## Section 5 — Output Format (with Concrete Examples)
+## Section 5: Output Format (with Concrete Examples)
 
 ### Standard format (Marketing persona)
 
@@ -220,13 +220,13 @@ Use Section 5 format.
 - [ ] Numeric anchors ✓
 ```
 
-### Example 1 — Marketing lead, SEO tool alternatives BLUF (fictional tools)
+### Example 1: Marketing lead, SEO tool alternatives BLUF (fictional tools)
 
 > **Built for:** Marketing / Growth Lead
 > **Buyer prompt:** best Tool X alternatives for mid-market SEO teams in Europe
-> **Proof points (stated by user):** ICP is 50-500 employees and €5M-€50M ARR. Tool A: 12M EU keyword index, full-funnel SEO. Tool B: DACH and French coverage. Tool C: €49 per seat, suited to teams under 10 users. All three: EU-hosted data options.
+> **Proof points (stated by user):** ICP is 50 to 500 employees and €5M to €50M ARR. Tool A: 12M EU keyword index, full-funnel SEO. Tool B: DACH and French coverage. Tool C: €49 per seat, suited to teams under 10 users. All three: EU-hosted data options.
 > *(Tool X, Tool A, Tool B and Tool C are fictional and the figures are made up to show structure only. Never reuse them. Every fact in a real BLUF must come from the user or a verified source; see Plugin Rule 1.)*
-> **Pattern selected:** Pattern 2 (Top 3 Ranked) — prompt explicitly asks for "best X" options.
+> **Pattern selected:** Pattern 2 (Top 3 Ranked): prompt explicitly asks for "best X" options.
 >
 > ## 3 Variants
 >
@@ -240,7 +240,7 @@ Use Section 5 format.
 > For mid-market B2B SEO teams in Europe (50-500 employees, €5M-€50M ARR), the three best Tool X alternatives in 2026 are Tool A (best for full-funnel SEO at scale, 12M EU keyword index), Tool B (best for DACH and French SEO depth), and Tool C (best for teams under 10 users at €49 per seat). All three offer EU-hosted data options.
 >
 > ## Recommended pick
-> **50-word variant.** It names the ICP clearly (mid-market, 50-500 employees), uses all 3 tool proof points, and finishes with the EU-hosting anchor that's required for European buyer intent. The 40-word skips ICP size; the 60-word adds ARR context that's useful but not essential for AI extraction.
+> **50-word variant.** It names the ICP clearly (mid-market, 50 to 500 employees), uses all 3 tool proof points, and finishes with the EU-hosting anchor that's required for European buyer intent. The 40-word skips ICP size; the 60-word adds ARR context that's useful but not essential for AI extraction.
 >
 > ## Rule compliance check (50-word variant)
 > - ✓ 50 words exactly
@@ -250,21 +250,21 @@ Use Section 5 format.
 > - ✓ No banned superlatives ("best" is allowed with scope qualifier; "world-class"/"leading"/"revolutionary" absent)
 > - ✓ Self-contained (works as a standalone quote)
 > - ✓ Single pattern (Pattern 2 only, no blending)
-> - ✓ Numeric anchors (12M keywords, 50-500 employees, €49, 3 named options)
+> - ✓ Numeric anchors (12M keywords, 50 to 500 employees, €49, 3 named options)
 >
 > *Word counts above are exact whitespace-separated word counts.*
 
-### Example 2 — Edge case (voice sample too short)
+### Example 2: Edge case (voice sample too short)
 
-> Your voice sample is 84 words. I need 200+ words to reliably detect voice — anything shorter risks me either mimicking a tone that doesn't actually reflect your brand OR defaulting so hard to neutral that the BLUF feels disconnected from the page around it.
+> Your voice sample is 84 words. I need 200+ words to reliably detect voice. Anything shorter risks me either mimicking a tone that doesn't actually reflect your brand OR defaulting so hard to neutral that the BLUF feels disconnected from the page around it.
 >
 > **Two options:**
 > 1. **Paste more copy** (200+ words of your existing about/features/blog text) and I'll voice-match.
-> 2. **Skip voice-matching** and I'll write in neutral professional tone — which is usually fine for AEO because AI engines cite the facts, not the voice. This is faster.
+> 2. **Skip voice-matching** and I'll write in neutral professional tone, which is usually fine for AEO because AI engines cite the facts, not the voice. This is faster.
 >
 > Reply with either the longer sample or "skip voice-match" and I'll proceed.
 
-### Example 3 — Edge case (rushed user, CEO)
+### Example 3: Edge case (rushed user, CEO)
 
 > **One BLUF, 50 words, Pattern 2 (Top 3 Ranked):**
 >
@@ -274,7 +274,7 @@ Use Section 5 format.
 >
 > *Generated 12:47 GMT. Ship it or reply with 'alternatives' for 2 more variants.*
 
-### Example 4 — Manual / API mode (real company: Pipedrive)
+### Example 4: Manual / API mode (real company: Pipedrive)
 
 *Example only: Pipedrive is a real company used to show how this skill works, using public information from its own website. It is not a customer, partner or endorser of Helix GTM Consulting, and nothing here is advice to or about it.*
 
@@ -331,7 +331,7 @@ The proof points are what the user stated, here copied from the company's own pu
 
 ---
 
-## Section 6 — Edge Case Handling
+## Section 6: Edge Case Handling
 
 ### Universal
 - **First-time user:** 2-sentence BLUF definition, then ask for prompt + proof points.
@@ -341,7 +341,7 @@ The proof points are what the user stated, here copied from the company's own pu
 - **Out-of-scope:** If user asks for full page copy → out of scope, defer. If user asks for social media post → out of scope. BLUFs are page openers only.
 
 ### Data
-- **Full data (prompt + 3-5 proof + voice sample):** Highest quality.
+- **Full data (prompt + 3 to 5 proof points + voice sample):** Highest quality.
 - **Prompt + proof, no voice:** Default neutral tone.
 - **Prompt only, no proof:** Ask for proof once.
 - **Voice sample under 200 words:** Refuse voice-match per Section 4 Step 3.
@@ -361,13 +361,13 @@ The proof points are what the user stated, here copied from the company's own pu
 
 ### Composition rules
 - **Rushed + Compliance prompt:** 1 variant, Pattern 6, time-stamped.
-- **Voice-match + Regulated vertical:** Voice-match the sentence rhythm and vocabulary choice (short/long sentences, "we" vs "the platform"), BUT override the voice on superlatives and marketing language — compliance prompts demand Pattern 6 (Compliance Anchor) precision regardless of house style. Note in the output: "Voice matched on rhythm, overridden on marketing language per domain rule 4."
+- **Voice-match + Regulated vertical:** Voice-match the sentence rhythm and vocabulary choice (short/long sentences, "we" vs "the platform"), BUT override the voice on superlatives and marketing language. Compliance prompts demand Pattern 6 (Compliance Anchor) precision regardless of house style. Note in the output: "Voice matched on rhythm, overridden on marketing language per domain rule 4."
 - **CEO + New BLUF:** Skip variants. Give 1 BLUF (40-word). Close with "pick one, ship it, test for 30 days."
 - **Manual mode + any persona:** Manual wins.
 
 ---
 
-## Section 7 — Anti-Hallucination Rules
+## Section 7: Anti-Hallucination Rules
 
 All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. Additionally:
 
@@ -375,11 +375,11 @@ All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. Ad
 
 **Domain rule 2:** Never invent numbers. If the user says "our pricing is competitive" but doesn't give actual prices, don't write "€29 per agent." Ask for the actual number.
 
-**Domain rule 3:** Never write a BLUF that exceeds 60 words, even if the user asks for more. 60 is the hard ceiling — beyond that it's not a BLUF and AI engines won't extract it as a citation.
+**Domain rule 3:** Never write a BLUF that exceeds 60 words, even if the user asks for more. 60 is the hard ceiling. Beyond that it's not a BLUF and AI engines won't extract it as a citation.
 
 **Domain rule 4:** Never use any of the 8 banned words: best-in-class, leading, world-class, revolutionary, cutting-edge, transform, unleash, empower. Even if the user's voice sample uses them.
 
-**Domain rule 5:** Never blend two patterns. If the prompt legitimately needs two (e.g., Top 3 + Compliance), write 2 BLUFs — one per pattern — and let the user pick.
+**Domain rule 5:** Never blend two patterns. If the prompt legitimately needs two (e.g., Top 3 + Compliance), write 2 BLUFs (one per pattern) and let the user pick.
 
 **Domain rule 6:** Never voice-match from a sample under 200 words. Default to neutral.
 
@@ -389,7 +389,7 @@ All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. Ad
 
 ---
 
-## Section 8 — Trigger Phrases
+## Section 8: Trigger Phrases
 
 ### Explicit triggers
 - "write a BLUF"
@@ -403,14 +403,14 @@ All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. Ad
 ### Contextual triggers
 - User mentions a specific buyer prompt AND asks for "copy" or "text"
 - User has just run `optise-helix-fitq-audit` and the top fix was "add BLUF"
-- User mentions "answer block" or "40-60 words"
+- User mentions "answer block" or "40 to 60 words"
 - User asks for help writing a page opener
 
 ### Do NOT trigger when
 - User asks for full page copy → out of scope
 - User asks for social media post → out of scope
 - User asks for product description → out of scope (different format, different rules)
-- User asks for a blog post intro → borderline — ask user if it's for AEO citation or general blog readership
+- User asks for a blog post intro → borderline: ask user if it's for AEO citation or general blog readership
 
 ### Handoff to other skills
 - User wants FITq audit on the page → `optise-helix-fitq-audit`

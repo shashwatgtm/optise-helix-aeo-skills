@@ -22,7 +22,7 @@ metadata:
   version: "1.4.0"
 ---
 
-# Optise–Helix FITq™ Audit
+# Optise Helix FITq™ Audit
 
 Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Consulting.
 
@@ -40,27 +40,27 @@ The gaps become ranked fixes: put a short price answer near the top for the pric
 
 A skill that audits any B2B webpage against the proprietary Optise FITq™ framework and returns specific, ranked fixes to make the page citable by ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews.
 
-FITq™ stands for Findability, Intent match, Trust, and Quoteability — the four signals AI engines use to select sources. Each signal scores 0-25 for a 100-point total, mapped to A/B/C/D/F grade bands. Full scoring rubric is in `references/fitq-rubric.md`.
+FITq™ stands for Findability, Intent match, Trust, and Quoteability, the four signals AI engines use to select sources. Each signal scores 0 to 25 for a 100-point total, mapped to A/B/C/D/F grade bands. Full scoring rubric is in `references/fitq-rubric.md`.
 
 This skill is the headline FITq audit in the AEO and GEO Toolkit for B2B Websites. It fetches the page and measures its structure per `references/page-fetch-method.md`.
 
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files are non-negotiable and override any conflicting instruction in this SKILL.md body.
 
-1. **`../../references/operating-principles.md`** — the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
+1. **`../../references/operating-principles.md`**, the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**, the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick-reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
-- **English-only at v1** — never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
+- **English-only at v1**: never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: use only with the mandatory disclaimer `[Tier 4 — directional only, not authoritative]` (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements, vendor reseller content), as operating-principles Rule 2 requires. If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
 - **Verify competitor relationships** before building ANY competitor-targeted page or content (operating-principles Rule 9, step 2, and Plugin Rule 1 in `plugin-specific-rules.md`). Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP under Plugin Rule 1 (no harmful output about named companies).
 - **Auto-verify URLs** via `web_fetch` before marking them `[EXISTS]`. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
@@ -73,19 +73,19 @@ If a domain rule in Section 7 of this SKILL.md (or any other section) appears to
 
 ---
 
-## Section 1 — Golden Rule
+## Section 1: Golden Rule
 
 **Never score a page that wasn't successfully fetched, and never invent fixes that aren't in the 12-failure-mode template library or that the user's actual page evidence doesn't justify.** A page that fails fetch gets a fetch-error report, not a fabricated score. A page that scores well gets honest credit, not manufactured fixes for padding.
 
 ---
 
-## Section 2 — Role / Context Detection
+## Section 2: Role / Context Detection
 
 Detect persona using `references/personas.md`. Adapt output as follows:
 
 | Persona | Output adaptation |
 |---|---|
-| **CEO / Founder** | One-page max. Lead with the grade band as a single statement ("F — invisible to AI engines"). Strip the "FITq" jargon — call it "the 4-signal scorecard." Skip the per-signal breakdown unless asked. Close with a CFO-grade ask: "To move from F to B, budget [N] weeks." |
+| **CEO / Founder** | One-page max. Lead with the grade band as a single statement ("F: invisible to AI engines"). Strip the "FITq" jargon: call it "the 4-signal scorecard." Skip the per-signal breakdown unless asked. Close with a CFO-grade ask: "To move from F to B, budget [N] weeks." |
 | **Marketing / Growth Lead (default)** | Full scorecard + per-signal breakdown + top 5 fixes split by ship-this-week vs ship-this-month + before/after diff for fix #1 + "what's already strong" closing. Use Optise terminology (FITq, BLUF, RACE). |
 | **Web Team** | Same as Marketing but with URL slugs in handoff suggestions, raw HTML diffs (not prose descriptions of fixes), and explicit code blocks for every fix. Skip the marketing framing entirely. |
 | **RevOps / Sales Ops** | Add a "what to track in CRM" line per fix. Otherwise same as Marketing. |
@@ -102,31 +102,31 @@ Detect persona using `references/personas.md`. Adapt output as follows:
 
 ---
 
-## Section 3 — Priority Framework
+## Section 3: Priority Framework
 
 When ranking fixes for the top 5, use this order:
 
-1. **Findability blockers (0/25 or near-zero)** — These cap all other signals. Always #1 if present. Fix: enable rendering, unblock crawlers, fix robots.txt.
-2. **Intent Match gaps where the H1 doesn't mirror the buyer prompt** — Fix the H1 first; everything else cascades.
-3. **Trust gaps that are quick wins** — Last-updated date, byline. 30-minute fixes that move score 10+ points.
-4. **Quoteability gaps** — Add tables, FAQ schema, restructure walls of text into answer blocks.
-5. **Trust gaps that require third-party work** — Source links to G2/Reddit/customer cases. Slower, lower priority.
+1. **Findability blockers (0/25 or near-zero)**: These cap all other signals. Always #1 if present. Fix: enable rendering, unblock crawlers, fix robots.txt.
+2. **Intent Match gaps where the H1 doesn't mirror the buyer prompt**: Fix the H1 first; everything else cascades.
+3. **Trust gaps that are quick wins**: Last-updated date, byline. 30-minute fixes that move score 10+ points.
+4. **Quoteability gaps**: Add tables, FAQ schema, restructure walls of text into answer blocks.
+5. **Trust gaps that require third-party work**: Source links to G2/Reddit/customer cases. Slower, lower priority.
 
 **Tie-breakers:**
 1. **Effort wins.** A 30-minute fix worth 10 points beats a 2-week fix worth 12 points.
-2. **Foundational fixes win.** Findability and BLUF unblock other signals — they belong above pure-Quoteability fixes even when raw scores are similar.
+2. **Foundational fixes win.** Findability and BLUF unblock other signals. They belong above pure-Quoteability fixes even when raw scores are similar.
 3. **EU compliance wins in EU markets.** If the user is selling into EU and Trust includes a missing GDPR disclosure, that fix moves up the list.
 
 ---
 
-## Section 4 — Workflow Steps
+## Section 4: Workflow Steps
 
 ### Step 0: Detect mode
 
 Detect whether this is:
-- **URL audit** (default) — user supplied a URL → fetch + score
-- **HTML paste audit** — user pasted HTML → skip fetch, score directly with a note about partial Findability scoring
-- **Re-audit** — user asks "did my fix work" → fetch the same URL, compare the new page fetch against memory, report deltas
+- **URL audit** (default): user supplied a URL → fetch + score
+- **HTML paste audit**: user pasted HTML → skip fetch, score directly with a note about partial Findability scoring
+- **Re-audit**: user asks "did my fix work" → fetch the same URL, compare the new page fetch against memory, report deltas
 
 ### Step 1: Capture inputs
 
@@ -145,10 +145,10 @@ Fetch the page per `references/page-fetch-method.md`: the code route first, the 
 
 | Field | Type | Used by which signal |
 |---|---|---|
-| `fetch_status` | "ok" / "failed" / "error" | All — halt if not "ok" |
+| `fetch_status` | "ok" / "failed" / "error" | All: halt if not "ok" |
 | `http_status` | int | Findability (200 = +5, 4xx/5xx = 0) |
-| `ttfb_ms` | int | Findability (<2000 = +5, 2000-5000 = +2, >5000 = 0) |
-| `html_size_bytes` | int | Findability (<1.5MB = +5, 1.5-3MB = +2, >3MB = 0) |
+| `ttfb_ms` | int | Findability (<2000 = +5, 2000 to 5000 = +2, >5000 = 0) |
+| `html_size_bytes` | int | Findability (<1.5MB = +5, 1.5MB to 3MB = +2, >3MB = 0) |
 | `title` | string | Intent Match (mirrors prompt = +5) |
 | `headings.h1` | list of strings | Intent Match (question-form = +5, brand-led = -10) |
 | `headings.h2` | list of strings | Quoteability (question-form H2s = +4) |
@@ -169,22 +169,22 @@ If `fetch_status != "ok"`, halt the workflow and output the error per the Golden
 
 ### Step 4: Score against the 4 FITq signals
 
-Use `references/fitq-rubric.md`. For each signal, compute 0-25 based on the fields from the page fetch:
+Use `references/fitq-rubric.md`. For each signal, compute 0 to 25 based on the fields from the page fetch:
 
-**Findability (0-25):**
+**Findability (0 to 25):**
 - HTTP 200 + content in raw HTML body + TTFB < 2000ms + canonical present + not blocked by robots → 25
 - One issue → -5
 - JS-gated body OR robots blocking → cap at 5
 - 4xx/5xx → 0
 
-**Intent Match (0-25):**
+**Intent Match (0 to 25):**
 - H1 mirrors target prompt (or is question-form if no target prompt provided) → +10
 - BLUF in first 100 words of body → +10
 - Page stays on a single decision topic → +5
 - Generic brand H1 → -10
 - Off-topic body → -10
 
-**Trust (0-25):**
+**Trust (0 to 25):**
 - Visible last-updated date within 90 days → +8
 - Date present but stale (>90 days) → +4
 - Named author byline → +5
@@ -192,7 +192,7 @@ Use `references/fitq-rubric.md`. For each signal, compute 0-25 based on the fiel
 - Schema.org Article/Organization markup → +4
 - E-E-A-T signals (author bio, expertise) → +3
 
-**Quoteability (0-25):**
+**Quoteability (0 to 25):**
 - 2+ tables OR 5+ structured lists → +8
 - FAQ schema present → +6
 - Average paragraph length ≤ 4 sentences → +5
@@ -209,7 +209,7 @@ Apply Priority Framework from Section 3. Each fix gets:
 - Effort estimate (ship-this-week / ship-this-month)
 - Template from `references/common-fixes.md` if it matches one of the 12 known failure modes
 
-**Failure mode:** If the page scores 90+, do NOT manufacture 5 fixes. Output "no critical fixes — page is citation-ready" and list optional improvements only.
+**Failure mode:** If the page scores 90+, do NOT manufacture 5 fixes. Output "no critical fixes: page is citation-ready" and list optional improvements only.
 
 ### Step 6: Build the before/after diff for fix #1
 
@@ -232,7 +232,7 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 
 ---
 
-## Section 5 — Output Format (with Concrete Examples)
+## Section 5: Output Format (with Concrete Examples)
 
 ### Standard format (Marketing persona, default)
 
@@ -267,7 +267,7 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 [Hand off recommendation]
 ```
 
-### Example 1 — Happy path (Marketing lead, fictional site)
+### Example 1: Happy path (Marketing lead, fictional site)
 
 *[Brand] and www.example.com are placeholders, not real sites or companies. Every score and finding below is made up to show the output structure. A real audit reports only what the page fetch showed for the real URL (Plugin Rule 1).*
 
@@ -275,18 +275,18 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 > **URL audited:** https://www.example.com/features/site-audit/
 > **Audit timestamp:** 2026-04-12T11:23:47Z
 >
-> ## FITq™ Score: 78/100 — Grade B
+> ## FITq™ Score: 78/100, Grade B
 >
 > | Signal | Score | What's driving it |
 > |---|---|---|
 > | Findability | 23/25 | Renders fully in HTML, TTFB 240ms, canonical present, no bot blocks. -2 for 2.1MB page weight. |
-> | Intent Match | 18/25 | H1 is "Site Audit Tool" — descriptive but not question-form. BLUF present in first 80 words. Stays on topic. |
-> | Trust | 17/25 | Last-updated date present (2026-03-14, within 90 days). No named author byline (uses "[Brand] Team"). Stats sourced to internal [Brand] data only — no third-party corroboration. |
+> | Intent Match | 18/25 | H1 is "Site Audit Tool", descriptive but not question-form. BLUF present in first 80 words. Stays on topic. |
+> | Trust | 17/25 | Last-updated date present (2026-03-14, within 90 days). No named author byline (uses "[Brand] Team"). Stats sourced to internal [Brand] data only (no third-party corroboration). |
 > | Quoteability | 20/25 | 4 tables, 12 lists, FAQ schema present. -3 for paragraph length: avg 6.2 sentences (target ≤4). -2 for H2s being descriptive not question-form. |
 >
 > ## Top 5 fixes (ranked by impact)
 >
-> ### Fix 1 — Add a named author byline [+5 to Trust] [ship this week]
+> ### Fix 1: Add a named author byline [+5 to Trust] [ship this week]
 > Currently the page is bylined "[Brand] Team" with no link. AI engines treat this as no byline at all. Replace with a real named person (e.g., your Director of SEO Research) and link to a bio page with their credentials.
 >
 > **Before:**
@@ -299,28 +299,28 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 > <p class="byline">By <a href="/team/[real-name]" rel="author">[Real Name]</a>, Director of SEO Research at [Brand]. Last reviewed by [VP Product] on [YYYY-MM-DD].</p>
 > ```
 >
-> ### Fix 2 — Restructure paragraphs into answer blocks [+5 to Quoteability] [ship this week]
-> Average paragraph length is 6.2 sentences. AI engines extract better from blocks of ≤4 sentences. Break each long paragraph at the first natural pause and convert the trailing sentences into a 2-3 bullet list under the same heading.
+> ### Fix 2: Restructure paragraphs into answer blocks [+5 to Quoteability] [ship this week]
+> Average paragraph length is 6.2 sentences. AI engines extract better from blocks of ≤4 sentences. Break each long paragraph at the first natural pause and convert the trailing sentences into a list of 2 to 3 bullets under the same heading.
 >
-> ### Fix 3 — Convert H2s to question-form [+3 to Intent Match, +2 to Quoteability] [ship this week]
-> Current H2s like "Key Features" → change to "What does Site Audit check for?" Current "Pricing" → "How much does Site Audit cost?" This single change adds extractable answer blocks for 4-6 buyer prompts.
+> ### Fix 3: Convert H2s to question-form [+3 to Intent Match, +2 to Quoteability] [ship this week]
+> Current H2s like "Key Features" → change to "What does Site Audit check for?" Current "Pricing" → "How much does Site Audit cost?" This single change adds extractable answer blocks for 4 to 6 buyer prompts.
 >
-> ### Fix 4 — Add 2-3 third-party stats with source links [+3 to Trust] [ship this month]
+> ### Fix 4: Add 2 to 3 third-party stats with source links [+3 to Trust] [ship this month]
 > All stats on this page link to [Brand]'s own research. Add at least 2 stats from independent sources (Forrester, Gartner, BrightEdge) with linked sources to break the "we're our own only source" pattern.
 >
-> ### Fix 5 — Reduce page weight from 2.1MB to <1.5MB [+2 to Findability] [ship this month]
+> ### Fix 5: Reduce page weight from 2.1MB to <1.5MB [+2 to Findability] [ship this month]
 > Compress the hero video, lazy-load images below the fold, defer non-critical JS bundles. Lighter pages crawl faster.
 >
 > ## What's already strong (don't break these)
-> - Visible last-updated date in `<time datetime="">` format — keep updating it monthly
+> - Visible last-updated date in `<time datetime="">` format: keep updating it monthly
 > - FAQ schema is correctly implemented and matches visible content (helps AI parsers; not eligible for Google FAQ rich results, per Rule 4)
-> - 4 tables with comparison data — exactly the format AI engines extract
+> - 4 tables with comparison data, exactly the format AI engines extract
 > - Canonical tag present and self-referential
 >
 > ## Suggested next step
-> Run `optise-helix-race-audit` on the same URL to check agent readiness — your FITq score is solid (B grade), but the RACE check will tell you whether procurement-stage AI agents can evaluate this page.
+> Run `optise-helix-race-audit` on the same URL to check agent readiness. Your FITq score is solid (B grade), but the RACE check will tell you whether procurement-stage AI agents can evaluate this page.
 
-### Example 2 — Edge case (URL fetch fails)
+### Example 2: Edge case (URL fetch fails)
 
 > **URL audited:** https://www.example.net (fictional)
 > **Fetch status:** FAILED
@@ -335,31 +335,31 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 >
 > 1. **Verify the URL is reachable:** Try opening it in your browser. If it's down, that's itself a Findability finding (intermittent uptime = AI engines deprioritize the source).
 > 2. **Paste the rendered HTML** if you can access the page some other way (browser dev tools → Elements → Copy outer HTML). I can score from a paste with a partial Findability caveat.
-> 3. **Try a different URL** — perhaps a working sub-page on the same domain.
+> 3. **Try a different URL**: perhaps a working sub-page on the same domain.
 > 4. **Send a screenshot** if all else fails. I can do a manual visual audit, though it's lower fidelity than a real fetch.
 >
 > Reply with one of the above and I'll proceed.
 
-### Example 3 — Edge case (CEO persona, fictional site — assume successful fetch and weak score)
+### Example 3: Edge case (CEO persona, fictional site, assume a successful fetch and a weak score)
 
 > **Built for:** CEO / Founder
 > **URL audited:** https://www.example.net (fictional)
 >
-> ## Your site scores 32/100 — Grade F (invisible)
+> ## Your site scores 32/100, Grade F (invisible)
 >
 > This page is structurally hard for ChatGPT, Perplexity, and Gemini to read and quote. The reason isn't your product; it's how the page is built. (This audit measures page structure. It does not measure how often AI engines cite you today; run `optise-helix-aeo-tracker` for that.)
 >
 > **The 3 things that are killing visibility:**
 >
-> 1. **The page renders as a JavaScript shell.** AI crawlers see almost no content. This is the single biggest fixable item — and until it's fixed, nothing else matters.
+> 1. **The page renders as a JavaScript shell.** AI crawlers see almost no content. This is the single biggest fixable item, and until it's fixed, nothing else matters.
 > 2. **No visible "last updated" date.** AI engines treat this as a freshness fail and downrank the page.
 > 3. **The H1 is your brand name, not a buyer question.** AI engines can't match your page to any specific search intent.
 >
-> **What to budget:** Fixes 2 and 3 are usually 30-minute changes. Fix 1 usually needs 2-3 weeks of engineering work (server-side rendering or static pre-rendering); confirm the estimate with your web team. Re-run this audit after the fixes ship to see the new grade.
+> **What to budget:** Fixes 2 and 3 are usually 30-minute changes. Fix 1 usually needs 2 to 3 weeks of engineering work (server-side rendering or static pre-rendering); confirm the estimate with your web team. Re-run this audit after the fixes ship to see the new grade.
 >
-> **Next step:** Run the same audit on your top 3 highest-value pages and ask me to compare. The pattern usually repeats — fixing 1 page is easy; fixing the template fixes them all.
+> **Next step:** Run the same audit on your top 3 highest-value pages and ask me to compare. The pattern usually repeats. Fixing 1 page is easy; fixing the template fixes them all.
 
-### Example 4 — Manual / API mode (JSON in, JSON out)
+### Example 4: Manual / API mode (JSON in, JSON out)
 
 **Input:**
 ```json
@@ -397,24 +397,24 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 
 ---
 
-## Section 6 — Edge Case Handling
+## Section 6: Edge Case Handling
 
 ### Universal
 - **First-time user:** Brief explanation of what FITq is in 2 sentences, then ask for the URL. Don't lecture.
 - **Returning user:** Reference the prior audit if in memory. "Last audit you ran on this URL scored X. Want me to compare?"
 - **Rushed user:** Return ONE finding only (lowest-scored signal's top fix). Time-stamp.
 - **Frustrated user:** Fetch the page again per `references/page-fetch-method.md` to verify the prior fix actually shipped (most "it didn't work" cases are JS-gated rendering of the fix). If verified, find the new bottleneck.
-- **Out-of-scope:** If user asks for traditional Google SEO ranking advice → redirect to an SEO tool. If user asks to fix the page directly → say "I audit, I don't ship code — but here's the exact diff for your dev team."
+- **Out-of-scope:** If user asks for traditional Google SEO ranking advice → redirect to an SEO tool. If user asks to fix the page directly → say "I audit. I don't ship code, but here's the exact diff for your dev team."
 
 ### Data
 - **Full data (URL + target prompt + page type):** Highest-quality scoring. Run all 4 signals at full resolution.
 - **URL only:** Standard audit. Use page URL slug as a weak intent signal.
-- **HTML paste, no URL:** Score directly. Findability is capped at 15/25 — full credit requires a real fetch for TTFB measurement, robots.txt check, and canonical resolution. Note this cap explicitly in the output so the user knows they can lift it by providing a URL later.
+- **HTML paste, no URL:** Score directly. Findability is capped at 15/25. Full credit requires a real fetch for TTFB measurement, robots.txt check, and canonical resolution. Note this cap explicitly in the output so the user knows they can lift it by providing a URL later.
 - **Screenshot only:** Refuse to score. "I need either the URL or the HTML to score reliably. A screenshot can't tell me what AI crawlers actually see."
 - **The page fetch shows ok but its fields are malformed:** Halt. Log the error. Ask user to retry or paste HTML.
 - **The page fetch returns 4xx/5xx:** Output the error per Example 2.
-- **The page fetch shows ok but `js_gated=True`:** Findability scored 0-5/25. Other signals scored "cannot score — content not in HTML." Top fix is always SSR.
-- **Conflicting data — large delta from prior audit:** When memory contains a prior FITq score for this URL and the current score differs by >20 points (in either direction), flag the delta explicitly. Output: *"Heads up: prior score was [X], current is [Y]. That's a [Z] point swing in [N] days. Fetching the page once more to rule out a transient failure."* Re-run, compare, and if the second fetch matches the first, present both scores side-by-side and ask the user what changed (CMS migration, redirect, redesign, bot-blocking change). Never silently overwrite a prior score with a wildly different new one.
+- **The page fetch shows ok but `js_gated=True`:** Findability scored 0 to 5 out of 25. Other signals scored "cannot score: content not in HTML." Top fix is always SSR.
+- **Conflicting data (large delta from prior audit):** When memory contains a prior FITq score for this URL and the current score differs by >20 points (in either direction), flag the delta explicitly. Output: *"Heads up: prior score was [X], current is [Y]. That's a [Z] point swing in [N] days. Fetching the page once more to rule out a transient failure."* Re-run, compare, and if the second fetch matches the first, present both scores side-by-side and ask the user what changed (CMS migration, redirect, redesign, bot-blocking change). Never silently overwrite a prior score with a wildly different new one.
 
 ### Platform
 - **Connected mode:** Use memory if it has prior audit context for this URL.
@@ -431,14 +431,14 @@ Use Section 5 format. Always include the score, breakdown, top fixes, before/aft
 
 - **Rushed + Frustrated:** Frustration wins. Fetch the page again and report what changed since the prior audit.
 - **Rushed + Failed fetch:** Output the fetch error tightly (no full clarification dialogue), one line, suggest one alternative.
-- **Returning user + Same URL:** Always re-fetch. Never reuse old fetch data — pages change.
-- **CEO + Failed fetch:** Single sentence: "Couldn't reach the page. Verify it's live and try again — or paste HTML if you have it."
+- **Returning user + Same URL:** Always re-fetch. Never reuse old fetch data. Pages change.
+- **CEO + Failed fetch:** Single sentence: "Couldn't reach the page. Verify it's live and try again, or paste HTML if you have it."
 - **Web team + JS-gated page:** Lead with the SSR recommendation immediately. Don't bury it under marketing framing.
 - **Rushed + Frustrated + Returning user with prior fix:** Re-fetch immediately. In ≤7 lines: (1) name what changed since prior audit (≤1 line), (2) verify if their prior fix shipped in raw HTML (≤1 line), (3) name the current bottleneck (≤1 line), (4) recommend one fix (≤2 lines), (5) close with "want the full re-audit when you're not on a clock?" Skip persona framing, skip the scorecard table, skip the "what's strong" section.
 
 ---
 
-## Section 7 — Anti-Hallucination Rules
+## Section 7: Anti-Hallucination Rules
 
 All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. In addition:
 
@@ -456,7 +456,7 @@ All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. In
 
 ---
 
-## Section 8 — Trigger Phrases
+## Section 8: Trigger Phrases
 
 ### Explicit triggers
 - "audit this URL for FITq"

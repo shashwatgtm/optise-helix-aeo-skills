@@ -20,6 +20,8 @@ def skill(name):
 # .gitignore:15 is a configuration comment outside the Markdown and JSON scan.
 ALLOW = {
     Path(".gitignore"): ["# Secrets (defense in depth - never commit these)"],  # 15
+    README: ["(10 verification rules - shared across all skills)"],  # 87, tree
+    PLUGIN / "references/plugin-specific-rules.md": ["## Plugin Rule N — [Short title]"],  # 56
     skill("aeo-tracker"): [
         "your citations - avg of competitor citations",  # 157
         "(your citation count) - (avg of competitor 1 and competitor 2 citation counts)",  # 282
@@ -31,13 +33,37 @@ ALLOW = {
     ],
     skill("eu-trust-centre").parent / "references/eu-buyer-questions.md": [
         '"Winning AI Search in Europe — The questions EU buyers ask AI engines about your tool"',  # 4
+        "| NIS2 | [User to add: applicable / not applicable] | — |",  # 162, empty cell
+    ],
+    skill("eu-trust-centre"): [
+        "[BLUF - 40-60 words]",  # 215
+        "[same format — note: Q8 moved up per Answer Assembly Rule]",  # 229
     ],
     PLUGIN / "references/operating-principles.md": [
+        "`[URL UNVERIFIED — fetched returned {status}]`",  # 51
+        "`[ASSUMED SLUG — verify on {brand}.com/sitemap or replace with actual URL]`",  # 54
+        "`[Tier 4 — directional only, not authoritative]`",  # 72
+        "`[CLAIM SUPPORTED ONLY BY TIER 4 SOURCES — verify independently before publishing]`",  # 77
+        "`[USER-CONFIRMED · awaiting input — does support staff in Chennai access EU data?]`",  # 195
+        "- {claim} — {reason verification failed}",  # 272
         '"Expect Grade C–D for the first measurement."',  # 172
         '"Expect Grade C–D for the first measurement"',  # 181
     ],
-    skill("fitq-audit"): ['`fetch_status != "ok"`'],  # 162, comparison operator
+    skill("fitq-audit"): [
+        '`fetch_status != "ok"`',  # 162, comparison operator
+        "## FITq™ Score: [N]/100 — Grade [A-F]",  # 240
+        "### Fix 1 — [name] [+N points] [ship this week]",  # 251
+    ],
+    skill("fitq-audit").parent / "references/common-fixes.md": [
+        "<h1>[Brand] — IT Service Management</h1>",  # 79
+        "[BLUF — 40-60 words]",  # 113
+    ],
+    skill("prompt-pack-builder"): ["1. **[Prompt]** — [page type] — [why this is #1]"],  # 205
+    skill("race-audit"): ["## RACE™ Score: [N]/100 — Grade [A-F]"],  # 216
 }
+# Shared inline code in all six skills (base lines 50, 54, 51, 60, 49, 48).
+for name in SCOPED | {"race-audit"}:
+    ALLOW.setdefault(skill(name), []).append("`[Tier 4 — directional only, not authoritative]`")
 
 
 def parse_header(text):

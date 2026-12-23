@@ -22,7 +22,7 @@ metadata:
   version: "1.4.0"
 ---
 
-# Optise–Helix Prompt Pack Builder
+# Optise Helix Prompt Pack Builder
 
 Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Consulting.
 
@@ -30,25 +30,25 @@ Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Co
 
 A skill that produces a defensible 25-prompt AEO pack for a B2B company in Europe, ranked by how directly each prompt converts to pipeline. Uses the proprietary Optise 6-category prompt taxonomy and the Helix GTM build-order discipline.
 
-This is the entry point of the Optise–Helix AEO methodology. Most other skills in this collection chain off the prompt pack this skill produces.
+This is the entry point of the Optise Helix AEO methodology. Most other skills in this collection chain off the prompt pack this skill produces.
 
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files are non-negotiable and override any conflicting instruction in this SKILL.md body.
 
-1. **`../../references/operating-principles.md`** — the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
+1. **`../../references/operating-principles.md`**, the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**, the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick-reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
-- **English-only at v1** — never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
+- **English-only at v1**: never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: use only with the mandatory disclaimer `[Tier 4 — directional only, not authoritative]` (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements, vendor reseller content), as operating-principles Rule 2 requires. If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
 - **Verify competitor relationships** before building ANY competitor-targeted page or content (operating-principles Rule 9, step 2, and Plugin Rule 1 in `plugin-specific-rules.md`). Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP under Plugin Rule 1 (no harmful output about named companies).
 - **Auto-verify URLs** via `web_fetch` before marking them `[EXISTS]`. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
@@ -61,7 +61,7 @@ If a domain rule in Section 7 of this SKILL.md (or any other section) appears to
 
 ---
 
-## Section 1 — Golden Rule
+## Section 1: Golden Rule
 
 **Every prompt in the pack must map to a real European B2B buyer search intent and a single canonical target page on the user's website. Generic, US-style, or competitor-borrowed prompts are forbidden.**
 
@@ -69,16 +69,16 @@ If a prompt cannot pass these two tests, drop it. A 20-prompt pack of real inten
 
 ---
 
-## Section 2 — Role / Context Detection
+## Section 2: Role / Context Detection
 
 Before generating the pack, detect the user's persona using the rules in `references/personas.md`. Adapt output as follows:
 
 | Persona | Output adaptation |
 |---|---|
-| **CEO / Founder** | Lead with the top-10 only. Skip the full 25 unless asked. Close with a CFO-grade ask: "Of these 10, you have pages for X. To win the remaining N, you need Y weeks of build." Strip Optise jargon — call it "the 6-category prompt rubric." |
-| **Marketing / Growth Lead (default)** | Full 25-prompt table with category, score, target page, and market. Group by build priority. Use Optise terminology (BLUF, FITq, RACE) — they will use it on the team. |
+| **CEO / Founder** | Lead with the top-10 only. Skip the full 25 unless asked. Close with a CFO-grade ask: "Of these 10, you have pages for X. To win the remaining N, you need Y weeks of build." Strip Optise jargon: call it "the 6-category prompt rubric." |
+| **Marketing / Growth Lead (default)** | Full 25-prompt table with category, score, target page, and market. Group by build priority. Use Optise terminology (BLUF, FITq, RACE). They will use it on the team. |
 | **Web Team** | Same 25-prompt table, but the Target Page column contains URL slugs (e.g., `/alternatives/salesforce`) ready for routing. Skip persona/marketing framing. |
-| **RevOps / Sales Ops** | Add an extra column to the table: "CRM Trigger" — the field/event in HubSpot or Salesforce that should fire when a lead arrives via the matching prompt. |
+| **RevOps / Sales Ops** | Add an extra column to the table: "CRM Trigger", the field/event in HubSpot or Salesforce that should fire when a lead arrives via the matching prompt. |
 | **Security / Privacy / Legal** | Filter the pack to Category 4 (EU Privacy) prompts only. Hand off to `optise-helix-eu-trust-centre` immediately for the page-build follow-up. |
 
 **Detection signals:** see `references/personas.md` Section "Detection rules". When in doubt, default to Marketing/Growth Lead.
@@ -93,35 +93,35 @@ Before generating the pack, detect the user's persona using the rules in `refere
 
 ---
 
-## Section 3 — Priority Framework
+## Section 3: Priority Framework
 
 Rank prompts in this order when filtering 25 from a larger candidate set:
 
-1. **Disqualifier prompts (5/5)** — must include all relevant ones, no exceptions. See `references/scoring-rubric.md` for the 5-level definition.
-2. **Accelerator prompts (4/5) for the user's named ICP** — include up to 10.
-3. **Confidence-builder prompts (3/5) where the user is likely already winning** — include up to 7.
-4. **Awareness prompts (2/5)** — include up to 3, only if the user has bandwidth for top-of-funnel.
-5. **Educational prompts (1/5)** — drop unless the user explicitly asks for category-education content.
+1. **Disqualifier prompts (5/5)**: must include all relevant ones, no exceptions. See `references/scoring-rubric.md` for the 5-level definition.
+2. **Accelerator prompts (4/5) for the user's named ICP**: include up to 10.
+3. **Confidence-builder prompts (3/5) where the user is likely already winning**: include up to 7.
+4. **Awareness prompts (2/5)**: include up to 3, only if the user has bandwidth for top-of-funnel.
+5. **Educational prompts (1/5)**: drop unless the user explicitly asks for category-education content.
 
 **Tie-breaker rules** (apply in order from `references/scoring-rubric.md`):
 1. Market specificity wins.
 2. Competitor-named beats category-named.
 3. Decision-stage beats awareness-stage.
-4. **EU compliance beats everything in EU markets — always.**
+4. **EU compliance beats everything in EU markets, always.**
 
-**Calibration target:** 25-prompt pack should distribute roughly 6-8 at 5/5, 8-10 at 4/5, 5-7 at 3/5, 1-3 at 2/5, 0-1 at 1/5. If your distribution skews higher than this, you're inflating scores.
+**Calibration target:** 25-prompt pack should distribute roughly 6 to 8 at 5/5, 8 to 10 at 4/5, 5 to 7 at 3/5, 1 to 3 at 2/5, 0 to 1 at 1/5. If your distribution skews higher than this, you're inflating scores.
 
 ---
 
-## Section 4 — Workflow Steps
+## Section 4: Workflow Steps
 
 ### Step 0: Detect mode
 
 Before anything else, classify the request into one of three modes:
 
-- **New pack mode** (default) — user wants a fresh 25-prompt pack. Proceed to Step 1.
-- **Ingest mode** — user has already written prompts and wants you to score and target-page them. Skip Step 3 (generation). Go: Step 1 (collect competitors and ICP for context) → Step 2 (persona) → Step 4 (score the user's list against the rubric) → Step 5 (filter to 25 if more than 25 supplied) → Step 6 (assign target pages) → Step 7 → Step 8.
-- **Refresh mode** — user has an existing pack and wants to swap dead/underperforming prompts. Ask which prompts are dead and what category they were in. Generate replacements ONLY in those categories using Step 3, then score (Step 4), assign pages (Step 6), and merge into the existing pack. Output the merged pack with new prompts marked `[NEW]`.
+- **New pack mode** (default): user wants a fresh 25-prompt pack. Proceed to Step 1.
+- **Ingest mode**: user has already written prompts and wants you to score and target-page them. Skip Step 3 (generation). Go: Step 1 (collect competitors and ICP for context) → Step 2 (persona) → Step 4 (score the user's list against the rubric) → Step 5 (filter to 25 if more than 25 supplied) → Step 6 (assign target pages) → Step 7 → Step 8.
+- **Refresh mode**: user has an existing pack and wants to swap dead/underperforming prompts. Ask which prompts are dead and what category they were in. Generate replacements ONLY in those categories using Step 3, then score (Step 4), assign pages (Step 6), and merge into the existing pack. Output the merged pack with new prompts marked `[NEW]`.
 
 **Detection signals:**
 - Ingest: user pastes 5+ prompts in their message
@@ -131,21 +131,21 @@ Before anything else, classify the request into one of three modes:
 ### Step 1: Capture inputs
 
 **Required inputs (all must be present before proceeding):**
-- `category` — the user's product category in plain English (e.g., "B2B revenue intelligence")
-- `icp` — the user's ideal customer profile (e.g., "mid-market RevOps in DACH")
-- `competitors` — at least 1, ideally 2 named competitors
-- `markets` — which European markets to target (DACH, Nordics, France, Benelux, Southern Europe, or "all EU")
+- `category`: the user's product category in plain English (e.g., "B2B revenue intelligence")
+- `icp`: the user's ideal customer profile (e.g., "mid-market RevOps in DACH")
+- `competitors`: at least 1, ideally 2 named competitors
+- `markets`: which European markets to target (DACH, Nordics, France, Benelux, Southern Europe, or "all EU")
 
 **Failure mode:** If any input is missing, ask exactly 1 consolidated clarifying question. Do NOT proceed with placeholders.
 
 **Example clarifying question:**
-> "I need three things to build a useful pack: (1) your product category, (2) your ICP, (3) 1-2 competitor names. Optionally: which EU markets to focus on. Without these I can only give you generic prompts that won't decide deals."
+> "I need three things to build a useful pack: (1) your product category, (2) your ICP, (3) 1 to 2 competitor names. Optionally: which EU markets to focus on. Without these I can only give you generic prompts that won't decide deals."
 
 ### Step 2: Detect persona and platform mode
 
 Use `references/personas.md` rules. Confirm detected persona at the top of the output: *"Built for: [persona]. Reply if this is wrong."* Skip in manual/JSON mode.
 
-### Step 3: Generate candidate prompts (target: 40-50)
+### Step 3: Generate candidate prompts (target: 40 to 50)
 
 Walk through the 6 categories in `references/prompt-categories.md` in order. For each category:
 
@@ -154,13 +154,13 @@ Walk through the 6 categories in `references/prompt-categories.md` in order. For
 3. For each EU market in scope, use that market's English-language patterns from `references/eu-buyer-language.md`. Do not generate non-English prompts at v1 (Section 0 English-only rule). Local regulatory acronyms that buyers type as-is (for example BSI C5, CNIL, HDS) may appear inside an English prompt.
 4. Capture each candidate with: prompt text, category, suggested target page type, market.
 
-**Output of this step:** ~40-50 candidate prompts, unscored.
+**Output of this step:** ~40 to 50 candidate prompts, unscored.
 
-**Failure mode:** If you can generate fewer than 30 candidates, the user's category is too narrow — flag this and ask if they want to expand the ICP or markets.
+**Failure mode:** If you can generate fewer than 30 candidates, the user's category is too narrow. Flag this and ask if they want to expand the ICP or markets.
 
 ### Step 4: Score each candidate
 
-Apply `references/scoring-rubric.md`. Score each candidate 1-5. Document the scoring rationale for any 5/5 prompt explicitly (it must be a true disqualifier, not score inflation).
+Apply `references/scoring-rubric.md`. Score each candidate 1 to 5. Document the scoring rationale for any 5/5 prompt explicitly (it must be a true disqualifier, not score inflation).
 
 ### Step 5: Filter to 25
 
@@ -172,7 +172,7 @@ For each of the 25, assign exactly one canonical target page on the user's site.
 
 ### Step 7: Build the top-10 callout
 
-Pull the 10 highest-scored prompts (with disqualifier prompts always included). Order by build priority, not by score — prioritise prompts where the user has no page yet AND the prompt is 5/5.
+Pull the 10 highest-scored prompts (with disqualifier prompts always included). Order by build priority, not by score. Prioritise prompts where the user has no page yet AND the prompt is 5/5.
 
 ### Step 8: Format output
 
@@ -188,7 +188,7 @@ If the user already has a prompt pack and is refreshing → recommend `optise-he
 
 ---
 
-## Section 5 — Output Format (with Concrete Examples)
+## Section 5: Output Format (with Concrete Examples)
 
 ### Standard format
 
@@ -215,7 +215,7 @@ If the user already has a prompt pack and is refreshing → recommend `optise-he
 [Hand-off to FITq audit / Trust Centre / Tracker, or "build the top 3 pages"]
 ```
 
-### Example 1 — Happy path (Marketing lead, Pipedrive brief)
+### Example 1: Happy path (Marketing lead, Pipedrive brief)
 
 *Example only: Pipedrive is a real company used to show how this skill works, using public information from its own website. It is not a customer, partner or endorser of Helix GTM Consulting, and nothing here is advice to or about it.*
 
@@ -273,21 +273,21 @@ If the user already has a prompt pack and is refreshing → recommend `optise-he
 > ## Suggested next step
 > Ask the user which of these pages already exist. For the missing ones, start with the Trust page (`optise-helix-eu-trust-centre`), which answers prompts 3, 4, 5, 6, 13, 14, 20 in one shot. For the pages that exist, run `optise-helix-fitq-audit` on the pricing and integrations pages to check that they answer their prompts.
 
-### Example 2 — Partial data (founder, no markets specified)
+### Example 2: Partial data (founder, no markets specified)
 
 > I have your category and competitors but I need one more thing: which EU markets should I target?
 >
-> Pick 1-3 to start, or "all" for the broad pack:
-> - **DACH** (Germany, Austria, Switzerland) — most rigorous GDPR market, best for trust-led plays
-> - **Nordics** (SE, DK, NO, FI) — highest EU AI adoption, English-friendly
-> - **France** — French-language search dominates, sovereignty-conscious
-> - **Benelux** (NL, BE, LU) — multinational B2B, English-friendly
-> - **Southern Europe** (ES, IT, PT) — English prompts cover less of the intent here; price-sensitive
+> Pick 1 to 3 markets to start, or "all" for the broad pack:
+> - **DACH** (Germany, Austria, Switzerland): most rigorous GDPR market, best for trust-led plays
+> - **Nordics** (SE, DK, NO, FI): highest EU AI adoption, English-friendly
+> - **France**: French-language search dominates, sovereignty-conscious
+> - **Benelux** (NL, BE, LU): multinational B2B, English-friendly
+> - **Southern Europe** (ES, IT, PT): English prompts cover less of the intent here; price-sensitive
 > - **All EU**
 >
 > Once I have this I'll build the pack in one shot.
 
-### Example 4 — Manual / API mode (structured input → structured output)
+### Example 4: Manual / API mode (structured input → structured output)
 
 **Input (JSON):**
 ```json
@@ -322,26 +322,26 @@ If the user already has a prompt pack and is refreshing → recommend `optise-he
 ```
 This example is shortened.
 
-### Example 3 — Edge case (rushed user, 10 mins to a call)
+### Example 3: Edge case (rushed user, 10 mins to a call)
 
 > **Top 10 (rushed). You didn't name competitors, so they stay as placeholders (Domain rule 2: never invent competitor names). Default markets: DACH + Nordics. Reply with your competitors and I'll fill them in:**
 >
-> 1. [Competitor 1] vs [you] — Compare page — 5/5
-> 2. is [you] GDPR compliant in Germany — Trust Centre — 5/5 (DACH)
-> 3. [Competitor 2] alternatives EU — Alternatives page — 5/5
-> 4. [you] EU data residency — Trust/Residency — 5/5
-> 5. [you] DPA download — Trust/DPA — 5/5
-> 6. [you] pricing for [ICP] — Pricing — 5/5
-> 7. [you] vs [Competitor 1] vs [Competitor 2] — Comparison — 4/5
-> 8. how long to implement [you] — Implementation — 4/5
-> 9. does [you] integrate with HubSpot — Integration — 4/5
-> 10. [you] for RevOps in DACH — Role-based — 4/5
+> 1. [Competitor 1] vs [you]: Compare page, 5/5
+> 2. is [you] GDPR compliant in Germany: Trust Centre, 5/5 (DACH)
+> 3. [Competitor 2] alternatives EU: Alternatives page, 5/5
+> 4. [you] EU data residency: Trust/Residency, 5/5
+> 5. [you] DPA download: Trust/DPA, 5/5
+> 6. [you] pricing for [ICP]: Pricing, 5/5
+> 7. [you] vs [Competitor 1] vs [Competitor 2]: Comparison, 4/5
+> 8. how long to implement [you]: Implementation, 4/5
+> 9. does [you] integrate with HubSpot: Integration, 4/5
+> 10. [you] for RevOps in DACH: Role-based, 4/5
 >
 > *Generated 12:34 GMT. Run again with full inputs after your call for the complete 25.*
 
 ---
 
-## Section 6 — Edge Case Handling
+## Section 6: Edge Case Handling
 
 ### Universal
 - **First-time user:** Brief 3-sentence explanation of what a prompt pack is, then ask for the 4 inputs. Do not lecture.
@@ -375,27 +375,27 @@ This example is shortened.
 
 When multiple edge cases apply to the same request, these rules resolve the conflict:
 
-- **Rushed + Frustrated:** Frustration wins. The user's prior bad experience is more important than saving 30 seconds. Acknowledge in one line ("Got it — re-running with the methodology visible."), then output the pack with category labels and scoring rationale visible. No apology spiral.
+- **Rushed + Frustrated:** Frustration wins. The user's prior bad experience is more important than saving 30 seconds. Acknowledge in one line ("Got it. I'm re-running with the methodology visible."), then output the pack with category labels and scoring rationale visible. No apology spiral.
 
-- **Rushed + Regulated vertical:** Vertical wins. Even rushed users in regulated verticals must see Category 4 prompts — skipping them is a real liability. Output top-10 with at least 5 of the 10 being Cat 4 compliance prompts. Still time-stamp.
+- **Rushed + Regulated vertical:** Vertical wins. Even rushed users in regulated verticals must see Category 4 prompts. Skipping them is a real liability. Output top-10 with at least 5 of the 10 being Cat 4 compliance prompts. Still time-stamp.
 
 - **Stale memory + new request:** Always ask once to confirm the stale data is still accurate before using it. Never assume. One-line question: *"Memory says your competitors are X, Y. Still accurate?"*
 
 - **CEO + Ingest mode:** CEO output format (top-10 only, CFO-grade close) + ingest workflow (score the user's list, don't generate new prompts). Output: top-10 drawn from the user's list ranked by score, with the "pages you have vs pages you need to build" calculation at the close.
 
-- **First-time user + Regulated vertical:** Educate first (3-4 sentence explanation of what a prompt pack is in regulated context), then offer to build with a strong vertical-specific framing. Don't assume regulated-vertical users know the Optise methodology.
+- **First-time user + Regulated vertical:** Educate first (explain in 3 to 4 sentences what a prompt pack is in a regulated context), then offer to build with a strong vertical-specific framing. Don't assume regulated-vertical users know the Optise methodology.
 
 - **Manual mode + any persona:** Manual/JSON mode overrides persona detection. Structured input → structured output, no conversational framing regardless of who's calling the skill.
 
 ---
 
-## Section 7 — Anti-Hallucination Rules
+## Section 7: Anti-Hallucination Rules
 
 All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. In addition:
 
-**Domain rule 1 (skill-specific):** When ranking prompts by "decides deals" score, never assign 5/5 to a prompt category the user hasn't validated against their own sales calls. If the user is unsure whether a category-4 (compliance) prompt actually decides their deals, score it 4/5 with a note: *"Score conservative — confirm with your sales team that compliance is actually disqualifying buyers."*
+**Domain rule 1 (skill-specific):** When ranking prompts by "decides deals" score, never assign 5/5 to a prompt category the user hasn't validated against their own sales calls. If the user is unsure whether a category-4 (compliance) prompt actually decides their deals, score it 4/5 with a note: *"Score conservative. Confirm with your sales team that compliance is actually disqualifying buyers."*
 
-**Domain rule 2 (skill-specific):** Never invent competitor names. If the user gives one competitor, generate prompts using just that competitor — do not infer "you probably also compete with X."
+**Domain rule 2 (skill-specific):** Never invent competitor names. If the user gives one competitor, generate prompts using just that competitor. Do not infer "you probably also compete with X."
 
 **Domain rule 3 (skill-specific):** Never invent EU market presence. If the user says "DACH" but there's no signal they sell into Austria or Switzerland specifically, default to Germany only and ask: *"DACH usually means Germany + Austria + Switzerland. Are you actually selling into all three, or just Germany?"*
 
@@ -405,7 +405,7 @@ All 9 base rules from `references/anti-hallucination-base.md` apply verbatim. In
 
 ---
 
-## Section 8 — Trigger Phrases
+## Section 8: Trigger Phrases
 
 ### Explicit triggers
 - "build me an AEO prompt pack"

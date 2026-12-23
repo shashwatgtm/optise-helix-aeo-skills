@@ -3,7 +3,7 @@
 **Used by:** `optise-helix-aeo-tracker` exclusively.
 **Source:** Optise EU AEO Playbook, Section 8 ("Measuring AI Search Visibility — The 3 KPIs That Matter").
 
-The Optise tracker measures 3 KPIs only — not 30. Tracking 30 metrics is what generic AEO tools do; it produces dashboards no one acts on. The 3 KPIs are the minimum that actually drive decisions.
+The Optise tracker measures 3 KPIs only, not 30. Tracking 30 metrics is what generic AEO tools do; it produces dashboards no one acts on. The 3 KPIs are the minimum that actually drive decisions.
 
 ## Contents
 - KPI 1: Citation Rate
@@ -15,7 +15,7 @@ The Optise tracker measures 3 KPIs only — not 30. Tracking 30 metrics is what 
 
 ---
 
-## KPI 1 — Citation Rate
+## KPI 1: Citation Rate
 
 **Definition:** Of the prompts in your pack, what % triggers an AI engine to mention your brand at all?
 
@@ -30,16 +30,16 @@ Citation Rate = (prompts where Mentioned=Y) / (total prompts) × 100
 
 **Healthy benchmarks (from Optise customer data):**
 - **A grade (>40% citation rate):** You're winning AEO. Most B2B SaaS sites won't reach this in year 1.
-- **B grade (20-40%):** You're cited regularly. Defensible, expected for a brand with a working Trust Centre.
-- **C grade (10-20%):** You're occasionally cited. Improving from FITq audits will move you here.
-- **D grade (5-10%):** Sporadic. You probably need structural fixes (FITq Findability < 15).
+- **B grade (20% to 40%):** You're cited regularly. Defensible, expected for a brand with a working Trust Centre.
+- **C grade (10% to 20%):** You're occasionally cited. Improving from FITq audits will move you here.
+- **D grade (5% to 10%):** Sporadic. You probably need structural fixes (FITq Findability < 15).
 - **F grade (<5%):** Functionally invisible. The fixes are usually all 4 FITq signals at once.
 
-**What this KPI does NOT measure:** Whether the citation drove a click, lead, or deal. That's downstream — RevOps tracking.
+**What this KPI does NOT measure:** Whether the citation drove a click, lead, or deal. That's downstream: RevOps tracking.
 
 ---
 
-## KPI 2 — Prominence
+## KPI 2: Prominence
 
 **Definition:** When your brand IS mentioned, where does it appear in the answer?
 
@@ -61,7 +61,7 @@ Lower is better. Target: <2.0.
 
 ---
 
-## KPI 3 — Competitor Delta
+## KPI 3: Competitor Delta
 
 **Definition:** When the same prompt asks about your category, are you mentioned MORE or LESS often than your top 2 competitors?
 
@@ -89,7 +89,7 @@ The tracker runs weekly, not monthly. Reasons:
 2. **Weekly is the minimum to detect signal vs noise.** With 25 prompts × 4 engines = 100 data points per week, you can detect a 5% change in citation rate within 2 weeks.
 3. **Action loop matches.** Weekly tracking → Monday review → Tuesday fix → Wednesday re-publish. Fits a normal sprint cadence.
 
-**Anti-pattern:** Daily tracking. AI engine answers change too slowly for daily resolution to be useful — you'll see noise, not signal.
+**Anti-pattern:** Daily tracking. AI engine answers change too slowly for daily resolution to be useful. You'll see noise, not signal.
 
 ---
 
@@ -118,7 +118,7 @@ When a user says "my tracker isn't showing improvements," check these in order:
 5. **Are they accounting for prompt freshness decay?** A prompt that worked 8 weeks ago may be outdated as buyer language shifts.
 6. **Are they running the dead-prompt swap?** If 5+ prompts have 0% citation after 4 weeks, swap them via `optise-helix-prompt-pack-builder` refresh mode.
 
-If none of those apply, the tracker IS working — the answer is that the user needs FITq + RACE audits on their target pages.
+If none of those apply, the tracker IS working. The answer is that the user needs FITq + RACE audits on their target pages.
 
 ---
 

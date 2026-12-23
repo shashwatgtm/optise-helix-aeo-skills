@@ -3,11 +3,11 @@
 **Used by:** `optise-helix-prompt-pack-builder` (primary), `optise-helix-fitq-audit` (secondary, for "what prompt should this page win"), `optise-helix-aeo-tracker` (secondary, for tracking inputs).
 **Source:** Optise EU AEO Playbook, Section 10 ("The Europe First AEO and GEO Playbook"), Step 1.
 
-These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advice does not use a category structure — competitors mix all prompts together. The category structure is what makes the prompt pack defensible.
+These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advice does not use a category structure. Competitors mix all prompts together. The category structure is what makes the prompt pack defensible.
 
 ---
 
-## Category 1 — Shortlist & Category prompts
+## Category 1: Shortlist & Category prompts
 
 **What it is:** The top-of-funnel prompts where buyers ask AI engines for a category overview or comparison set. These prompts decide who gets *into* the consideration set.
 
@@ -26,7 +26,7 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 
 ---
 
-## Category 2 — Pricing & Buying prompts
+## Category 2: Pricing & Buying prompts
 
 **What it is:** Mid-funnel prompts where buyers are building a budget case or comparing pricing models.
 
@@ -40,12 +40,12 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 - `total cost of ownership for [category] in Europe`
 
 **Who searches with these:** RevOps, Procurement, Finance, Marketing leads building business cases.
-**Decides-deal score signal:** 5/5 if your pricing isn't on the page (this is a deal-breaker — invisible pricing kills B2B EU deals).
+**Decides-deal score signal:** 5/5 if your pricing isn't on the page (this is a deal-breaker: invisible pricing kills B2B EU deals).
 **Target page type:** Pricing explainer, "Cost of [category]" guide.
 
 ---
 
-## Category 3 — Implementation prompts
+## Category 3: Implementation prompts
 
 **What it is:** Mid-funnel prompts where buyers want to understand the actual cost of adopting (time, people, integrations).
 
@@ -58,14 +58,14 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 - `[tool] time to value`
 
 **Who searches with these:** RevOps, IT, Engineering, anyone responsible for the rollout.
-**Decides-deal score signal:** 4/5 always — these are pages that materially shorten sales cycles.
+**Decides-deal score signal:** 4/5 always. These are pages that materially shorten sales cycles.
 **Target page type:** Implementation page, Onboarding guide.
 
 ---
 
-## Category 4 — Privacy / Security / Compliance (EU buyer language)
+## Category 4: Privacy / Security / Compliance (EU buyer language)
 
-**What it is:** The 8 EU buyer questions from Section 7 of the whitepaper. These are the **deal-killer** category in Europe — buyers who get the wrong answer here disqualify vendors silently.
+**What it is:** The 8 EU buyer questions from Section 7 of the whitepaper. These are the **deal-killer** category in Europe. Buyers who get the wrong answer here disqualify vendors silently.
 
 **Pattern templates:**
 - `is [tool] GDPR compliant`
@@ -79,7 +79,7 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 - `what security standards does [tool] meet (SOC 2, ISO 27001)`
 - `is [tool] EU AI Act compliant`
 
-**Who searches with these:** Security/Privacy/Legal lead — the stealth deal-killer persona.
+**Who searches with these:** Security/Privacy/Legal lead, the stealth deal-killer persona.
 **Decides-deal score signal:** 5/5 in EU markets, always. These prompts have higher stakes than any other category.
 **Target page type:** Trust centre, DPA page, GDPR FAQ.
 
@@ -87,7 +87,7 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 
 ---
 
-## Category 5 — Integration prompts
+## Category 5: Integration prompts
 
 **What it is:** Buyers asking whether your product fits their existing stack.
 
@@ -105,7 +105,7 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 
 ---
 
-## Category 6 — Role-based prompts
+## Category 6: Role-based prompts
 
 **What it is:** Buyers searching with their job title in the query, looking for tools tailored to their role.
 
@@ -122,7 +122,7 @@ These 6 categories are the proprietary Optise prompt taxonomy. Generic AEO advic
 
 ---
 
-## How to score "decides deals" (1-5)
+## How to score "decides deals" (1 to 5)
 
 The score is NOT how many people ask the prompt. It's how directly the prompt converts to pipeline.
 

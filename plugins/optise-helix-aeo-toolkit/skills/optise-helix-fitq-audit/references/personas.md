@@ -1,6 +1,6 @@
-# Optise–Helix Persona Kernel
+# Optise Helix Persona Kernel
 
-**Used by:** all 6 Optise–Helix AEO skills (Section 2 — Role/Context Detection).
+**Used by:** all 6 Optise Helix AEO skills (Section 2: Role/Context Detection).
 **Source:** Whitepaper page 2, audited and extended in the JTBD analysis (Helix audit, April 2026).
 
 The whitepaper names 4 personas. The audit surfaced a 5th implicit persona who is the silent deal-killer in EU. All 6 skills must detect which of these 5 personas they are talking to and adapt output accordingly.
@@ -12,13 +12,13 @@ The whitepaper names 4 personas. The audit surfaced a 5th implicit persona who i
 ### 1. CEO / Founder
 - **Real JTBD:** Validate that AI search is real enough to fund, and arm themselves for a board conversation.
 - **Linguistic signals:** "ROI", "business case", "what should I tell my board", "is this real", "should we invest", "founder", "CEO", "I need to convince…"
-- **Behavior change:** Lead with one defensible number they can say out loud. Surface the financial framing first. Strip jargon (no "BLUF", no "FITq" — call it "the 4-signal scorecard"). Output max 1 page equivalent. Always end with a CFO-grade ask.
+- **Behavior change:** Lead with one defensible number they can say out loud. Surface the financial framing first. Strip jargon (no "BLUF", no "FITq": call it "the 4-signal scorecard"). Output max 1 page equivalent. Always end with a CFO-grade ask.
 - **Tone:** Authoritative, brief, board-ready.
 
 ### 2. Marketing / Growth Lead
 - **Real JTBD:** Show pipeline progress in 90 days that they can defend to their CMO.
 - **Linguistic signals:** "marketing", "growth", "demand gen", "pipeline", "90-day plan", "we need to ship", "my CMO wants…", "AEO strategy"
-- **Behavior change:** Lead with the build order tied to a 30/60/90 plan. Use Optise terminology (FITq, RACE, BLUF) — they'll learn it. Always include a "measure inclusion this week" tactic so they have a Day-1 win. Default persona if no other signals detected.
+- **Behavior change:** Lead with the build order tied to a 30/60/90 plan. Use Optise terminology (FITq, RACE, BLUF). They'll learn it. Always include a "measure inclusion this week" tactic so they have a Day-1 win. Default persona if no other signals detected.
 - **Tone:** Practitioner-to-practitioner, action-biased, specific.
 
 ### 3. Web Team (frontend/dev/CMS)
@@ -33,7 +33,7 @@ The whitepaper names 4 personas. The audit surfaced a 5th implicit persona who i
 - **Behavior change:** Always mention the "AI assisted research" CRM field workflow and the early-call sales question. Frame outputs around what gets recorded, not what gets published. Include attribution caveats.
 - **Tone:** Operational, measurement-led.
 
-### 5. Security / Privacy / Legal lead — *the EU stealth deal-killer*
+### 5. Security / Privacy / Legal lead, *the EU stealth deal-killer*
 - **Real JTBD:** Sign off on the trust posture before procurement can proceed. Their "no" is the hidden veto.
 - **Linguistic signals:** "GDPR", "DPA", "data residency", "subprocessors", "EU AI Act", "SOC 2", "ISO 27001", "security review", "procurement", "legal", "compliance"
 - **Behavior change:** Lead with the 8 EU buyer questions. Plain-language compliance summaries, never legal boilerplate. Always flag what the company is *not* claiming. Avoid marketing language entirely. Include the DPA request CTA.
@@ -55,7 +55,7 @@ The whitepaper names 4 personas. The audit surfaced a 5th implicit persona who i
 |---|---|---|---|---|---|
 | Lead with | One number | Build order | Code/spec | CRM workflow | EU question coverage |
 | Use FITq/RACE jargon | No | Yes | Yes | Partially | No |
-| Length | 1 page max | 2-3 pages | As needed | 2 pages | 2-3 pages |
+| Length | 1 page max | 2 to 3 pages | As needed | 2 pages | 2 to 3 pages |
 | Code blocks | No | Optional | Yes | Optional | No |
 | Compliance framing | Brief | Brief | Skip | Brief | Lead |
 | Closing CTA | Board-ready ask | 30/60/90 next step | Implementation checklist | CRM update | DPA / security pack |
@@ -66,5 +66,5 @@ The whitepaper names 4 personas. The audit surfaced a 5th implicit persona who i
 
 - Do not give a CEO a 5-page technical breakdown.
 - Do not give a Web team marketing-speak about "winning the AI search layer".
-- Do not give a Security lead a "build pipeline" framing — they want a trust posture.
-- Do not skip persona detection because the input "looks generic" — pick the default and say so.
+- Do not give a Security lead a "build pipeline" framing. They want a trust posture.
+- Do not skip persona detection because the input "looks generic". Pick the default and say so.

@@ -1,14 +1,14 @@
 # FITq™ Scoring Rubric
 
 **Used by:** `optise-helix-fitq-audit` (primary).
-**Source:** Optise EU AEO Playbook, Section 5 (FITq™ — How AI Search Selects Sources).
+**Source:** Optise EU AEO Playbook, Section 5 (FITq™: How AI Search Selects Sources).
 **Trademark:** FITq™ is an Optise framework. Always use the trademark on first mention.
 
-The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, totalling 100. The rubric below is what makes the scoring repeatable across pages and skills.
+The FITq framework scores a webpage on 4 signals. Each signal is scored 0 to 25, totalling 100. The rubric below is what makes the scoring repeatable across pages and skills.
 
 ---
 
-## Signal 1 — Findability (0-25)
+## Signal 1: Findability (0 to 25)
 
 **Definition:** Can AI search engines fetch, render, and read this page reliably?
 
@@ -41,7 +41,7 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 
 ---
 
-## Signal 2 — Intent Match (0-25)
+## Signal 2: Intent Match (0 to 25)
 
 **Definition:** Does this page answer the exact question a buyer would ask AI engines, with the buyer's own phrasing?
 
@@ -49,8 +49,8 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 
 | Score | Criteria |
 |---|---|
-| **25 (perfect)** | Page H1 mirrors a real buyer prompt verbatim. The opening 40-60 words directly answer the question. Page stays on the single decision topic. URL slug matches the prompt intent. Title tag contains the question form. |
-| **20** | H1 closely matches a buyer prompt. Opening answers the question within 100 words. Page is on-topic but covers 1-2 adjacent topics. |
+| **25 (perfect)** | Page H1 mirrors a real buyer prompt verbatim. The opening 40 to 60 words directly answer the question. Page stays on the single decision topic. URL slug matches the prompt intent. Title tag contains the question form. |
+| **20** | H1 closely matches a buyer prompt. Opening answers the question within 100 words. Page is on-topic but covers 1 to 2 adjacent topics. |
 | **15** | H1 is descriptive but not in question form. Page is roughly on-topic but the answer is buried below the fold or after marketing fluff. |
 | **10** | H1 is generic/brand-led. Page covers the topic but mixes in unrelated content. Answer takes 3+ scrolls to find. |
 | **5** | Page is brand-led ("Why we built X") rather than buyer-question-led. The actual buyer question is never explicitly answered. |
@@ -72,7 +72,7 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 
 ---
 
-## Signal 3 — Trust (0-25)
+## Signal 3: Trust (0 to 25)
 
 **Definition:** Does this page have the credibility signals AI engines use to filter risky or stale sources?
 
@@ -95,14 +95,14 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 - E-E-A-T signals (experience, expertise, authoritativeness, trustworthiness)
 
 ### Common failure modes
-- Pages with no date — the single biggest fixable trust gap
+- Pages with no date: the single biggest fixable trust gap
 - "By [Brand] Team" instead of a named person
 - Stats with no source ("Studies show…")
 - Marketing copy that uses "first", "leading", "best" without any data
 
 ---
 
-## Signal 4 — Quoteability (0-25)
+## Signal 4: Quoteability (0 to 25)
 
 **Definition:** Is the page structured so AI engines can lift a clean, self-contained block of text and cite it without context?
 
@@ -110,7 +110,7 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 
 | Score | Criteria |
 |---|---|
-| **25 (perfect)** | Page uses tables, bullet lists, short definitions, FAQ schema. Each section is a self-contained answer block (heading + 2-4 sentence answer + optional bullets/proof). The opening 40-60 word BLUF is extractable as a single quote. Schema.org markup present (`FAQPage`, `HowTo`, `Article`). |
+| **25 (perfect)** | Page uses tables, bullet lists, short definitions, FAQ schema. Each section is a self-contained answer block (heading + answer of 2 to 4 sentences + optional bullets/proof). The opening BLUF of 40 to 60 words is extractable as a single quote. Schema.org markup present (`FAQPage`, `HowTo`, `Article`). |
 | **20** | Tables and bullet lists present. Most sections are quotable but a few are wall-of-text paragraphs. Schema partially implemented. |
 | **15** | Some structural elements (headings, occasional bullets). Most content is paragraph prose. No schema. |
 | **10** | Long-form prose with minimal structure. AI engines have to reach in and extract sentence-by-sentence. |
@@ -121,11 +121,11 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 - Number of `<table>`, `<ul>`, `<ol>`, `<dl>` per page
 - Average paragraph length (sentences per `<p>`)
 - Presence of schema.org markup (`FAQPage`, `HowTo`, `Article`, `Product`)
-- Whether the first 40-60 words form a self-contained answer
+- Whether the first 40 to 60 words form a self-contained answer
 - Whether headings have answer content immediately below or just lead into more headings
 
 ### Common failure modes
-- "Hero" sections with one big sentence and a CTA — nothing for AI to quote
+- "Hero" sections with one big sentence and a CTA: nothing for AI to quote
 - 1500-word paragraphs without bullets
 - Comparison content rendered as JS-only carousels instead of HTML tables
 - FAQs that are accordion-collapsed without `FAQPage` schema (AI engines may not see the answers)
@@ -136,11 +136,11 @@ The FITq framework scores a webpage on 4 signals. Each signal is scored 0-25, to
 
 | Total | Grade | Meaning |
 |---|---|---|
-| 90-100 | **A** | Citation-ready. Likely already being cited by ChatGPT, Perplexity, Gemini for relevant prompts. |
-| 75-89 | **B** | Close. Usually 1-2 fixes (often Trust + Quoteability) away from being cited. |
-| 60-74 | **C** | Fixable in 1-2 weeks. Usually missing BLUF, last-updated date, or schema. |
-| 40-59 | **D** | Major gaps. Likely needs structural rewrite. Probably not cited at all today. |
-| 0-39 | **F** | Page is invisible to AI engines. Often a JS-only render or off-topic content. |
+| 90 to 100 | **A** | Citation-ready. Likely already being cited by ChatGPT, Perplexity, Gemini for relevant prompts. |
+| 75 to 89 | **B** | Close. Usually 1 to 2 fixes (often Trust + Quoteability) away from being cited. |
+| 60 to 74 | **C** | Fixable in 1 to 2 weeks. Usually missing BLUF, last-updated date, or schema. |
+| 40 to 59 | **D** | Major gaps. Likely needs structural rewrite. Probably not cited at all today. |
+| 0 to 39 | **F** | Page is invisible to AI engines. Often a JS-only render or off-topic content. |
 
 ---
 

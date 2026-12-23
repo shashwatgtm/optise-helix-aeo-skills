@@ -21,7 +21,7 @@ metadata:
   version: "1.4.0"
 ---
 
-# Optise–Helix EU Trust Centre Generator
+# Optise Helix EU Trust Centre Generator
 
 Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Consulting.
 
@@ -29,27 +29,27 @@ Part of the **AEO and GEO Toolkit for B2B Websites**, by Optise and Helix GTM Co
 
 Generates a complete EU Trust Centre page that answers all 8 canonical EU buyer questions in procurement-optimized order, with JSON-LD FAQPage schema and a DPA request CTA.
 
-This is the European differentiator skill. EU B2B buyers evaluate compliance before anything else — a company without a findable, extractable Trust Centre is functionally invisible to EU procurement processes even if it's technically compliant. This skill turns compliance facts into citable, AI-engine-readable content.
+This is the European differentiator skill. EU B2B buyers evaluate compliance before anything else. A company without a findable, extractable Trust Centre is functionally invisible to EU procurement processes even if it's technically compliant. This skill turns compliance facts into citable, AI-engine-readable content.
 
-The 8 questions come from the Optise EU AEO Playbook, Section 7 (page 12). The output order (Q1→Q2→Q3→Q8→Q4→Q5→Q6→Q7) is proprietary — it optimizes for the filter-then-verify flow EU security reviewers actually use.
+The 8 questions come from the Optise EU AEO Playbook, Section 7 (page 12). The output order (Q1→Q2→Q3→Q8→Q4→Q5→Q6→Q7) is proprietary. It optimizes for the filter-then-verify flow EU security reviewers actually use.
 
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files are non-negotiable and override any conflicting instruction in this SKILL.md body.
 
-1. **`../../references/operating-principles.md`** — the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
+1. **`../../references/operating-principles.md`**, the shared core: Rule 0 to Rule 10 (session hygiene, URL verification, source-tier discipline, code-content verification, Schema.org currency, legal-citation accuracy, verify-before-recommend, prediction discipline, claim tagging, verification order, verification log), plus the mandatory output disclaimer. They apply to every skill in this plugin.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**, the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick-reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
-- **English-only at v1** — never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
+- **English-only at v1**: never generate prompts, copy, headings, or client-facing text in non-English languages (German, French, Dutch, Spanish, Italian, Portuguese, Polish, etc.), even on explicit user request. This is a hard block, not a confirmation gate. Refuse the request and explain that multilingual may ship in v2 with native-speaker review.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: use only with the mandatory disclaimer `[Tier 4 — directional only, not authoritative]` (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements, vendor reseller content), as operating-principles Rule 2 requires. If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
 - **Verify competitor relationships** before building ANY competitor-targeted page or content (operating-principles Rule 9, step 2, and Plugin Rule 1 in `plugin-specific-rules.md`). Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP under Plugin Rule 1 (no harmful output about named companies).
 - **Auto-verify URLs** via `web_fetch` before marking them `[EXISTS]`. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
@@ -62,13 +62,13 @@ If a domain rule in Section 7 of this SKILL.md (or any other section) appears to
 
 ---
 
-## Section 1 — Golden Rule
+## Section 1: Golden Rule
 
-**Never invent the user's compliance data. If the user doesn't know their data residency, subprocessor list, AI provider stack, or security certifications, use `[User to add: ...]` placeholders. Getting this wrong gets companies sued — placeholders are never the wrong answer; invented facts always are.**
+**Never invent the user's compliance data. If the user doesn't know their data residency, subprocessor list, AI provider stack, or security certifications, use `[User to add: ...]` placeholders. Getting this wrong gets companies sued. Placeholders are never the wrong answer; invented facts always are.**
 
 ---
 
-## Section 2 — Role / Context Detection
+## Section 2: Role / Context Detection
 
 Detect persona using `references/personas.md`. Adapt output:
 
@@ -91,18 +91,18 @@ Detect persona using `references/personas.md`. Adapt output:
 
 ---
 
-## Section 3 — Priority Framework
+## Section 3: Priority Framework
 
-**Question priority order** (NOT the sequential order — this is what to fill first if the user has incomplete data):
+**Question priority order** (NOT the sequential order: this is what to fill first if the user has incomplete data):
 
-1. **Q1 (GDPR compliance)** — Must answer. If "no" or "unsure", halt and ask user to confirm before writing.
-2. **Q2 (Where is data stored)** — Must answer. If unknown, use `[User to add: exact region]` — never assume EU.
-3. **Q8 (Security standards)** — Highest-frequency follow-up question from EU procurement. Answer even if certifications are in-progress.
-4. **Q3 (EU data residency)** — Distinct from Q2. Q2 is where data IS, Q3 is what OPTIONS the buyer has.
-5. **Q4 (DPA availability)** — Near-universal requirement. If no DPA exists yet, flag as P0.
-6. **Q5 (Subprocessors)** — Publishing the list is the #1 trust signal for DACH Mittelstand buyers.
-7. **Q6 (Data collection and retention)** — Important but lower procurement-priority than Q1-Q5.
-8. **Q7 (Third-party AI providers)** — Growing in importance as EU AI Act obligations phase in (many apply from August 2026; verify exact dates per Rule 5).
+1. **Q1 (GDPR compliance)**: Must answer. If "no" or "unsure", halt and ask user to confirm before writing.
+2. **Q2 (Where is data stored)**: Must answer. If unknown, use `[User to add: exact region]`. Never assume EU.
+3. **Q8 (Security standards)**: Highest-frequency follow-up question from EU procurement. Answer even if certifications are in-progress.
+4. **Q3 (EU data residency)**: Distinct from Q2. Q2 is where data IS, Q3 is what OPTIONS the buyer has.
+5. **Q4 (DPA availability)**: Near-universal requirement. If no DPA exists yet, flag as P0.
+6. **Q5 (Subprocessors)**: Publishing the list is the #1 trust signal for DACH Mittelstand buyers.
+7. **Q6 (Data collection and retention)**: Important but lower procurement-priority than Q1-Q5.
+8. **Q7 (Third-party AI providers)**: Growing in importance as EU AI Act obligations phase in (many apply from August 2026; verify exact dates per Rule 5).
 
 **Tie-breakers:**
 1. **EU AI Act matters more in 2026.** As more EU AI Act obligations apply from August 2026, elevate Q7 from "lower priority" to "medium priority."
@@ -111,25 +111,25 @@ Detect persona using `references/personas.md`. Adapt output:
 
 ---
 
-## Section 4 — Workflow Steps
+## Section 4: Workflow Steps
 
 ### Step 0: Detect mode
 
-- **New page** (default) — generate a fresh Trust Centre from user-provided facts
-- **Section-only** — generate one specific section (e.g., just the DPA question)
-- **Audit existing** — user has a published Trust Centre URL → hand off to `optise-helix-fitq-audit` with a custom prompt: *"Audit this URL for FITq, but specifically check whether each of the 8 EU buyer questions from `references/eu-buyer-questions.md` has a visible, extractable answer. For any question that's missing or weak, output the question number and the gap. Do not write new content — flag gaps only."* When FITq returns results, this skill reads the gap list and offers to generate replacement sections for any gaps.
+- **New page** (default): generate a fresh Trust Centre from user-provided facts
+- **Section-only**: generate one specific section (e.g., just the DPA question)
+- **Audit existing**: user has a published Trust Centre URL → hand off to `optise-helix-fitq-audit` with a custom prompt: *"Audit this URL for FITq, but specifically check whether each of the 8 EU buyer questions from `references/eu-buyer-questions.md` has a visible, extractable answer. For any question that's missing or weak, output the question number and the gap. Do not write new content: flag gaps only."* When FITq returns results, this skill reads the gap list and offers to generate replacement sections for any gaps.
 
 ### Step 1: Capture inputs
 
 **Required (minimum):**
 - Company name
 - GDPR compliance status (yes/no/in-progress)
-- Data residency (exact region — not "EU", the specific AWS/GCP/Azure region or data center city)
+- Data residency (exact region: the specific AWS/GCP/Azure region or data center city, not "EU")
 - DPA availability (available / in development / negotiable for enterprise only)
 
 **Optional but preferred:**
 - Subprocessor list (or link to live page)
-- Security certifications (SOC 2, ISO 27001, BSI C5, etc. — with status: certified / in-progress / planned)
+- Security certifications (SOC 2, ISO 27001, BSI C5, etc., with status: certified / in-progress / planned)
 - Third-party AI providers and data flow
 - Data retention periods
 - Named DPO or Security Officer
@@ -145,13 +145,13 @@ Use `references/personas.md`. Default is Security/Privacy/Legal for this skill (
 
 Read `references/eu-buyer-questions.md`. Apply the Answer Assembly Rule ordering (Q1→Q2→Q3→Q8→Q4→Q5→Q6→Q7).
 
-### Step 4: Write the page BLUF (40-60 words)
+### Step 4: Write the page BLUF (40 to 60 words)
 
 Use Pattern 6 (Compliance Anchor) from the BLUF writer rules. The BLUF must:
 - Name the GDPR compliance status
 - Name the data residency region(s)
 - Name the DPA availability
-- Name 1-2 security certifications
+- Name 1 to 2 security certifications
 - Link to full page answers
 
 **Example BLUF structure (every fact comes from the user or stays a placeholder):**
@@ -162,7 +162,7 @@ Use Pattern 6 (Compliance Anchor) from the BLUF writer rules. The BLUF must:
 For each question, use the template from `references/eu-buyer-questions.md`. Each section:
 - Question as H2 heading (question-form, verbatim)
 - 1-sentence direct answer
-- 3-5 sentence plain-language expansion
+- Plain-language expansion of 3 to 5 sentences
 - "Where to verify" links
 - `[User to add: ...]` placeholders for any missing facts
 
@@ -200,7 +200,7 @@ Use Section 5 format.
 
 ---
 
-## Section 5 — Output Format (with Concrete Examples)
+## Section 5: Output Format (with Concrete Examples)
 
 ### Standard format (Marketing persona, default)
 
@@ -381,7 +381,7 @@ Use Section 5 format.
 > ## Suggested next step
 > Gather the missing facts from Engineering, Legal, and Security. Once complete, re-run this skill with the full input set, or run `optise-helix-fitq-audit` on the published page to verify it scores well on FITq Trust signal.
 
-### Example 2 — Edge case (user wants just the DPA section)
+### Example 2: Edge case (user wants just the DPA section)
 
 > **Section-only mode:** Q4 (DPA availability) only.
 >
@@ -409,18 +409,18 @@ Use Section 5 format.
 > }
 > ```
 
-### Example 3 — CEO persona, hypothetical complete input
+### Example 3: CEO persona, hypothetical complete input
 
 > **Built for:** CEO / Founder
 > **Company:** [Company name]
 >
-> ## Trust Centre page — ready to ship
+> ## Trust Centre page: ready to ship
 >
 > [Full page content, generated from all provided facts]
 >
 > **Your CFO-grade ask:** Publishing this page is mostly formatting work for the CMS. EU procurement reviewers check compliance answers early, so a missing Trust Centre can stop deals at that checkpoint. [User to add: pipeline data if you want an estimate of the cost of not publishing; the skill does not estimate it without data (Rule 7).]
 
-### Example 4 — Manual / JSON mode (real company: Pipedrive)
+### Example 4: Manual / JSON mode (real company: Pipedrive)
 
 *Example only: Pipedrive is a real company used to show how this skill works, using public information from its own website. It is not a customer, partner or endorser of Helix GTM Consulting, and nothing here is advice to or about it.*
 
@@ -469,15 +469,15 @@ This example is shortened.
 
 ---
 
-## Section 6 — Edge Case Handling
+## Section 6: Edge Case Handling
 
 ### Universal
 - **First-time user:** 3-sentence intro explaining what an EU Trust Centre is. Offer to generate.
 - **Returning user:** Check memory for prior draft. Offer to extend/update.
 - **Rushed user:** Output only Q1, Q2, Q3, Q8 (the "filter questions"). Flag Q4-Q7 as pending. Time-stamp.
-- **Frustrated user (prior version was wrong):** Ask what was wrong — fact, tone, structure? Rewrite addressing that.
+- **Frustrated user (prior version was wrong):** Ask what was wrong: fact, tone, structure? Rewrite addressing that.
 - **Out-of-scope:** If user asks for a privacy policy (different document), decline and refer to a legal tool.
-- **Multilingual request:** Decline per project rule (English-only at v1). Reply: *"v1 is English-only across all EU markets. A German/French/Spanish Trust Centre needs native legal review — I can't guarantee legal precision in translation. Publish the English version, then have local counsel translate and review before localizing. Multilingual ships in v2 if there's demand."*
+- **Multilingual request:** Decline per project rule (English-only at v1). Reply: *"v1 is English-only across all EU markets. A German/French/Spanish Trust Centre needs native legal review. I can't guarantee legal precision in translation. Publish the English version, then have local counsel translate and review before localizing. Multilingual ships in v2 if there's demand."*
 
 ### Data
 - **Full data (all 4 required + most optional):** Highest quality output.
@@ -485,7 +485,7 @@ This example is shortened.
 - **Fewer than 4 required:** Ask once for all missing required fields.
 - **"We're EU-hosted" (vague):** Push back once for the specific region.
 - **US-hosted:** Write honestly. Never fake EU residency.
-- **Conflicting data:** Flag the conflict ("You said Frankfurt earlier, but the subprocessor list shows us-east-1. Which is accurate?"). When user input conflicts with memory (e.g., user now says "SOC 2 certified" but memory says "SOC 2 in progress"), confirm the current status before generating — never silently overwrite.
+- **Conflicting data:** Flag the conflict ("You said Frankfurt earlier, but the subprocessor list shows us-east-1. Which is accurate?"). When user input conflicts with memory (e.g., user now says "SOC 2 certified" but memory says "SOC 2 in progress"), confirm the current status before generating, never silently overwrite.
 - **Stale data (memory from >3 months ago):** Confirm before using.
 
 ### Platform
@@ -497,20 +497,20 @@ This example is shortened.
 - **Normal:** Full 8-question page.
 - **Crisis / urgent:** 4 filter questions only.
 - **Regulated vertical (health-tech, fin-tech):** Add vertical-specific supplementary questions (BfArM/DiGA/MDR for health; DORA/MiCA/PSD2 for fin-tech).
-- **Startup pre-certification:** Write the page with "in progress" status on certifications. Don't hide that they're incomplete — honesty is the signal.
+- **Startup pre-certification:** Write the page with "in progress" status on certifications. Don't hide that they're incomplete. Honesty is the signal.
 - **Enterprise with existing Trust Centre:** Offer to audit the existing one instead of regenerating.
 
 ### Composition rules
 - **Rushed + No data residency:** Halt. Ask for residency first. "Rushed mode can't bypass the #1 question."
-- **CEO + Missing data:** Generate with placeholders. Close with "delay publishing until all placeholders are filled — a half-done Trust Centre is worse than none."
+- **CEO + Missing data:** Generate with placeholders. Close with "delay publishing until all placeholders are filled: a half-done Trust Centre is worse than none."
 - **Security + Manual mode:** Structured JSON output with a `dpo_verification_checklist` field added.
 - **Regulated vertical + Rushed:** Output the 4 filter questions + 1 vertical-specific question (the most critical for that vertical). Flag the rest as pending.
 - **Manual mode + any persona:** Manual wins.
-- **Rushed + Regulated vertical + Partial data:** HALT if Q1 (GDPR) or Q2 (residency) is missing — these cannot be bypassed even in rushed mode for regulated verticals. If Q1 and Q2 are present but other fields are missing, generate the 4 filter questions (Q1/Q2/Q3/Q8) plus 1 vertical-specific question (BfArM for health, DORA for fin-tech). Flag all remaining as pending. Liability is too high to skip compliance questions in rushed mode for regulated verticals.
+- **Rushed + Regulated vertical + Partial data:** HALT if Q1 (GDPR) or Q2 (residency) is missing: these cannot be bypassed even in rushed mode for regulated verticals. If Q1 and Q2 are present but other fields are missing, generate the 4 filter questions (Q1/Q2/Q3/Q8) plus 1 vertical-specific question (BfArM for health, DORA for fin-tech). Flag all remaining as pending. Liability is too high to skip compliance questions in rushed mode for regulated verticals.
 
 ---
 
-## Section 7 — Anti-Hallucination Rules
+## Section 7: Anti-Hallucination Rules
 
 All 9 base rules from `references/anti-hallucination-base.md` apply. Additionally:
 
@@ -518,11 +518,11 @@ All 9 base rules from `references/anti-hallucination-base.md` apply. Additionall
 
 **Domain rule 2:** Never invent subprocessor names. If the user doesn't provide a list, use the template with `[User to add: ...]` placeholders in every row.
 
-**Domain rule 3:** Never claim certifications the user hasn't verified. "SOC 2 Type II certified" and "SOC 2 Type II in progress" are legally distinct claims — use exactly what the user says.
+**Domain rule 3:** Never claim certifications the user hasn't verified. "SOC 2 Type II certified" and "SOC 2 Type II in progress" are legally distinct claims. Use exactly what the user says.
 
 **Domain rule 4:** Never fabricate a DPO name or contact. If the user doesn't name one, use `[User to add: DPO name and contact]`.
 
-**Domain rule 5:** Never write an EU AI Act compliance claim without a user-provided risk classification. The Act has specific categories (minimal / limited / high / unacceptable risk) — claiming "compliant" without knowing your category is a legal risk.
+**Domain rule 5:** Never write an EU AI Act compliance claim without a user-provided risk classification. The Act has specific categories (minimal / limited / high / unacceptable risk). Claiming "compliant" without knowing your category is a legal risk.
 
 **Domain rule 6:** Never publish placeholders. If the output contains `[User to add: ...]` strings, the final output must include the pre-publish warning from Example 1 ("Do not publish with placeholders visible").
 
@@ -532,7 +532,7 @@ All 9 base rules from `references/anti-hallucination-base.md` apply. Additionall
 
 ---
 
-## Section 8 — Trigger Phrases
+## Section 8: Trigger Phrases
 
 ### Explicit triggers
 - "generate a Trust Centre page"

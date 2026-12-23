@@ -1,4 +1,4 @@
-# Plugin-Specific Rules — optise-helix-aeo-toolkit
+# Plugin-Specific Rules: optise-helix-aeo-toolkit
 
 **Scope:** This file applies ONLY to the six skills in the `optise-helix-aeo-toolkit` plugin (optise-helix-prompt-pack-builder, optise-helix-fitq-audit, optise-helix-race-audit, optise-helix-bluf-writer, optise-helix-eu-trust-centre, optise-helix-aeo-tracker). It is read in addition to the shared `operating-principles.md` file in this same `references/` folder, NOT instead of it.
 

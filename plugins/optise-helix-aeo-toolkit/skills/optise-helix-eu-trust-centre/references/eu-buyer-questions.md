@@ -5,7 +5,7 @@
 
 These 8 questions are the canonical EU buyer compliance taxonomy. Every B2B SaaS site selling into Europe needs answers to all 8 in plain language, in extractable form, with the answers verifiable by Security/Privacy/Legal personas.
 
-A site missing answers to 4+ of these questions is functionally invisible to EU buyer procurement processes — even if the company is technically compliant.
+A site missing answers to 4+ of these questions is functionally invisible to EU buyer procurement processes, even if the company is technically compliant.
 
 ---
 
@@ -26,23 +26,23 @@ A site missing answers to 4+ of these questions is functionally invisible to EU 
 
 - They map 1:1 to the procurement intake forms used by mid-market and enterprise EU buyers (Germany Mittelstand, French ETI, Dutch corporate, Nordic enterprise).
 - They cover the entire GDPR Article 28 + Article 30 compliance surface a buyer's DPO will check before approving a vendor.
-- They are the prompts buyers actually type into ChatGPT, Perplexity, and Gemini when evaluating tools — not the prompts vendors *think* they ask.
+- They are the prompts buyers actually type into ChatGPT, Perplexity, and Gemini when evaluating tools, not the prompts vendors *think* they ask.
 - Adding more questions creates page bloat that hurts FITq Quoteability scores. Removing any of them creates a procurement gap.
 
 ---
 
 ## Answer block templates
 
-Each question has a recommended answer block structure: a 1-sentence direct answer, a 1-paragraph plain-language expansion, and a "where to verify" link. Templates below — fill in `[User to add: …]` placeholders with actual company data, never invent.
+Each question has a recommended answer block structure: a 1-sentence direct answer, a 1-paragraph plain-language expansion, and a "where to verify" link. Templates below: fill in `[User to add: …]` placeholders with actual company data, never invent.
 
 **Template rule (mandatory):** every factual statement in these templates is a placeholder until the user confirms it. Keep a sentence only if the user supplied that fact in this session; otherwise output the `[User to add: ...]` version. Never output a compliance claim (GDPR status, DPA terms, notice periods, certifications, retention periods, AI data flows) that the user did not state.
 
-### Question 1 — Is [tool] GDPR compliant?
+### Question 1: Is [tool] GDPR compliant?
 
 **Direct answer (1 sentence):**
 > [User to add: Yes / In progress / No]. [Tool name] [User to add: GDPR status exactly as the user states it] and acts as [User to add: Data Processor, Data Controller, or both] under EU Regulation 2016/679.
 
-**Plain-language expansion (3-5 sentences):**
+**Plain-language expansion (3 to 5 sentences):**
 > [Use each sentence only if the user confirms it.] We meet our obligations under GDPR Articles 28 (processor obligations), 30 (records of processing), 32 (security of processing), and 33 (breach notification) [User to add: confirm which of these apply]. Our Data Processing Agreement is [User to add: how and when customers can sign it]. We maintain a record of processing activities [User to add: confirm]. [User to add: name of DPO if appointed] is our designated Data Protection Officer.
 
 **Where to verify:**
@@ -50,10 +50,10 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 2 — Is customer data stored in the EU?
+### Question 2: Is customer data stored in the EU?
 
 **Direct answer:**
-> [Yes, customer data is stored exclusively in the EU.] OR [Customer data is stored in [region], with EU-only options available on [plan name].] — DO NOT INVENT THIS. Use [User to add: actual data residency status].
+> [Yes, customer data is stored exclusively in the EU.] OR [Customer data is stored in [region], with EU-only options available on [plan name].] DO NOT INVENT THIS. Use [User to add: actual data residency status].
 
 **Plain-language expansion:**
 > Our primary data centers are located in [User to add: city, country, region, e.g., "Frankfurt, Germany (AWS eu-central-1)"]. Customer content (defined in our DPA) is stored in those regions. [User to add: does customer content ever leave those regions, for example for support, backups or AI features, and under what conditions?] Backups are held in [User to add: backup region].
@@ -65,10 +65,10 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 3 — Does [tool] offer EU data residency?
+### Question 3: Does [tool] offer EU data residency?
 
 **Direct answer:**
-> [Yes, EU data residency is available on [plan tier] and is the default for [customer segment]. ] — Use [User to add: actual residency offering].
+> [Yes, EU data residency is available on [plan tier] and is the default for [customer segment]. ] Use [User to add: actual residency offering].
 
 **Plain-language expansion:**
 > EU data residency means all customer content, processing, and backups stay within the EU. We offer this through [User to add: cloud provider + region, e.g., "AWS Frankfurt and AWS Dublin"]. Customers on [User to add: plan name] can request it [User to add: how and when]. [User to add: exceptions, if any, for support, analytics, or AI processing, and whether customer consent is required].
@@ -78,7 +78,7 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 4 — Can I get a DPA for [tool]?
+### Question 4: Can I get a DPA for [tool]?
 
 **Direct answer:**
 > [User to add: Yes / No / Enterprise only]. [User to add: who can get the DPA and at what stage it can be signed].
@@ -93,7 +93,7 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 5 — Who are the subprocessors and where?
+### Question 5: Who are the subprocessors and where?
 
 **Direct answer:**
 > We use [User to add: number] subprocessors, listed below with their location and the data they process. [User to add: how and how far in advance customers are notified of new subprocessors, or "no notice commitment"].
@@ -113,7 +113,7 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 6 — What data is collected and for how long?
+### Question 6: What data is collected and for how long?
 
 **Direct answer:**
 > We collect [User to add: categories of data, e.g., "account information, usage telemetry, and customer-uploaded content"] and retain it for [User to add: retention rule, for example the contract term plus a stated backup period].
@@ -132,13 +132,13 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 7 — Does [tool] use third-party AI providers?
+### Question 7: Does [tool] use third-party AI providers?
 
 **Direct answer:**
-> [Yes — we use [User to add: AI providers] for specific features, with the data flow described below. Customer content is [User to add: never sent / sent with anonymization / sent with opt-in consent].] — Use [User to add: actual AI usage].
+> [Yes, we use [User to add: AI providers] for specific features, with the data flow described below. Customer content is [User to add: never sent / sent with anonymization / sent with opt-in consent].] Use [User to add: actual AI usage].
 
 **Plain-language expansion:**
-> Our product uses [User to add: e.g., "OpenAI GPT-4 via Azure OpenAI EU endpoint"] for [User to add: feature description]. When this feature is invoked, [User to add: exact data flow — what is sent, what is excluded, retention by the AI provider]. [User to add: is a DPA in place with each AI subprocessor?] [User to add: can customers opt out of AI features, and how? link to opt-out flow].
+> Our product uses [User to add: e.g., "OpenAI GPT-4 via Azure OpenAI EU endpoint"] for [User to add: feature description]. When this feature is invoked, [User to add: exact data flow: what is sent, what is excluded, retention by the AI provider]. [User to add: is a DPA in place with each AI subprocessor?] [User to add: can customers opt out of AI features, and how? link to opt-out flow].
 
 **Where to verify:**
 > [link to AI features page with data flow diagram] · [link to subprocessor list showing AI providers]
@@ -147,7 +147,7 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 
 ---
 
-### Question 8 — What security standards does [tool] meet?
+### Question 8: What security standards does [tool] meet?
 
 **Direct answer:**
 > [Tool name] is certified [User to add: e.g., "SOC 2 Type II, ISO 27001"] and aligns with [User to add: e.g., "GDPR, the NIS2 Directive, and the EU Cyber Resilience Act"].
@@ -173,16 +173,16 @@ Each question has a recommended answer block structure: a 1-sentence direct answ
 The `optise-helix-eu-trust-centre` skill assembles answers in this order on the page:
 
 1. **Page H1:** "Trust & Compliance" (or localised equivalent)
-2. **Page BLUF (40-60 words):** Direct summary of the user-confirmed GDPR status, where data lives, how to get the DPA, and the certifications with their exact status. Placeholders for anything not confirmed.
-3. **Question 1 — GDPR compliance**
-4. **Question 2 — Data location**
-5. **Question 3 — EU data residency**
-6. **Question 8 — Security standards** (moved up from #8 because it answers the highest-frequency follow-up)
-7. **Question 4 — DPA availability**
-8. **Question 5 — Subprocessors table**
-9. **Question 6 — Data collection and retention**
-10. **Question 7 — Third-party AI providers**
+2. **Page BLUF (40 to 60 words):** Direct summary of the user-confirmed GDPR status, where data lives, how to get the DPA, and the certifications with their exact status. Placeholders for anything not confirmed.
+3. **Question 1: GDPR compliance**
+4. **Question 2: Data location**
+5. **Question 3: EU data residency**
+6. **Question 8: Security standards** (moved up from #8 because it answers the highest-frequency follow-up)
+7. **Question 4: DPA availability**
+8. **Question 5: Subprocessors table**
+9. **Question 6: Data collection and retention**
+10. **Question 7: Third-party AI providers**
 11. **DPA request CTA**
 12. **JSON-LD schema block** containing all 8 Q&A pairs. Per operating-principles Rule 4, FAQPage is no longer eligible for Google rich results on corporate compliance pages: either use the eligible substitute (`Organization` + `hasCredential` + `WebPage`) or, if FAQPage is kept for other AI parsers, include the Rule 4 disclosure note.
 
-Order rationale: questions 1-3 + 8 are the "go/no-go" filter questions. Questions 4-7 are the deeper-dive questions a security reviewer asks once the company has cleared the filter. Putting them in this order means a reviewer can stop reading at #4 and have everything they need to forward the page to procurement.
+Order rationale: questions 1 to 3 + 8 are the "go/no-go" filter questions. Questions 4 to 7 are the deeper-dive questions a security reviewer asks once the company has cleared the filter. Putting them in this order means a reviewer can stop reading at #4 and have everything they need to forward the page to procurement.
