@@ -144,7 +144,7 @@ The toolkit is designed for English-language websites, and all skills generate E
 
 Every skill is designed to never invent the user's data. When the user has not supplied a required fact (a price, a certification, a subprocessor name, a data residency region), the skill outputs an explicit `[User to add: ...]` placeholder rather than generating a plausible-looking fabrication. This is especially critical for the Trust Centre skill, where fabricating data residency claims can expose companies to legal liability under GDPR.
 
-The 10 operating-principles rules (in `references/operating-principles.md`, loaded by Claude Code and Cowork) further enforce: source-tier discipline, schema currency checks, legal-citation accuracy, prediction discipline, and a mandatory verification order before any recommendation is made.
+The 10 operating-principles rules (in `plugins/optise-helix-aeo-toolkit/references/operating-principles.md`, loaded by Claude Code and Cowork) further enforce: source-tier discipline, schema currency checks, legal-citation accuracy, prediction discipline, and a mandatory verification order before any recommendation is made.
 
 ---
 

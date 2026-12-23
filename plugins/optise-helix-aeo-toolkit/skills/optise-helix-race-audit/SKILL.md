@@ -126,7 +126,7 @@ Use `references/personas.md`. Confirm at top of output. Skip in manual mode.
 
 Fetch the page per `references/page-fetch-method.md`: the code route first, the web fetch route when no code tool has network access, and the HTML paste route when both fail. A field the route cannot see is reported as "cannot check from this fetch", never guessed.
 
-Uses the same schema as the FITq audit — see `optise-helix-fitq-audit/SKILL.md` Step 3 for the full field list. RACE uses:
+Uses the same schema as the FITq audit — see `../optise-helix-fitq-audit/SKILL.md` Step 3 for the full field list. RACE uses:
 
 | Field | Used by which signal |
 |---|---|
