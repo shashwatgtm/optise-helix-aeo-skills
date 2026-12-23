@@ -34,7 +34,7 @@ Plugin page with install steps for Claude Code and Cowork: https://tools.gtmheli
 **Authors:** Optise and Helix GTM Consulting
 **Released:** April 17, 2026 (alongside the Optise EU AEO Playbook 2026 Edition)
 **License:** Proprietary, free to use (see LICENSE)
-**Version:** 1.6 (skills and plugin manifest; the shared operating principles are v1.3)
+**Version:** plugin 1.6.0, skills 1.4.0 (the shared operating principles are v1.3)
 
 **Designed for English-language websites.** The audits, scores and rewrites assume the page and the buyer prompts are in English.
 
